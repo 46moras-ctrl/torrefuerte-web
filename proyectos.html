@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Constructora Torrefuerte - Nuestros Proyectos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "on-error": "#690005",
+                      "primary": "#e9c176",
+                      "surface": "#16130e",
+                      "background": "#16130e",
+                      "antique-white": "#F8F1E6",
+                      "surface-bright": "#3d3933",
+                      "outline": "#9a8f80",
+                      "inverse-primary": "#775a19",
+                      "on-secondary-fixed-variant": "#474746",
+                      "inverse-surface": "#e9e1d8",
+                      "on-tertiary-container": "#233a65",
+                      "on-surface": "#e9e1d8",
+                      "surface-tint": "#e9c176",
+                      "tertiary-fixed-dim": "#b0c6f9",
+                      "on-background": "#e9e1d8",
+                      "on-secondary-container": "#b7b5b4",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "secondary-container": "#474746",
+                      "on-tertiary": "#173059",
+                      "on-primary": "#412d00",
+                      "on-primary-container": "#4e3700",
+                      "surface-container-highest": "#38342e",
+                      "outline-variant": "#4e4639",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-variant": "#38342e",
+                      "on-tertiary-fixed": "#001a41",
+                      "surface-container-high": "#2d2924",
+                      "charcoal-stone": "#2D2926",
+                      "on-primary-fixed-variant": "#5d4201",
+                      "on-secondary": "#313030",
+                      "on-surface-variant": "#d1c5b4",
+                      "on-tertiary-fixed-variant": "#304671",
+                      "tertiary-container": "#8fa5d6",
+                      "primary-fixed-dim": "#e9c176",
+                      "on-primary-fixed": "#261900",
+                      "primary-container": "#c5a059",
+                      "tertiary": "#b0c6f9",
+                      "surface-container-low": "#1e1b16",
+                      "primary-fixed": "#ffdea5",
+                      "surface-container-lowest": "#110e09",
+                      "tertiary-fixed": "#d8e2ff",
+                      "secondary": "#c8c6c5",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "surface-dim": "#16130e",
+                      "secondary-fixed": "#e5e2e1",
+                      "inverse-on-surface": "#34302a",
+                      "deep-onyx": "#000000",
+                      "surface-container": "#231f1a",
+                      "subtle-gold": "#8E733F"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "32px",
+                      "margin-tablet": "40px",
+                      "section-gap": "160px",
+                      "margin-mobile": "20px",
+                      "container-max": "1440px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "title-md": ["Montserrat"],
+                      "body-md": ["Montserrat"],
+                      "display-lg": ["Playfair Display"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "body-lg": ["Montserrat"],
+                      "headline-xl": ["Playfair Display"],
+                      "label-sm": ["Montserrat"],
+                      "headline-lg": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "title-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                      "display-lg": ["84px", {"lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "headline-xl": ["60px", {"lineHeight": "68px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+          .glass-panel {
+              background: rgba(22, 19, 14, 0.7);
+              backdrop-filter: blur(20px);
+              -webkit-backdrop-filter: blur(20px);
+          }
+          .ghost-border {
+              border: 1px solid rgba(142, 115, 63, 0.2);
+          }
+          .gold-accent-hover:hover {
+              color: #c5a059;
+          }
+          .filter-btn.active {
+              color: #c5a059;
+              border-bottom: 2px solid #c5a059;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-subtle-gold/20 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter" href="#">Torrefuerte</a>
+<div class="hidden md:flex gap-8">
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300 hover:opacity-80 transition-all scale-95 active:duration-100" href="#">Inicio</a>
+<a class="font-title-md text-title-md tracking-wider text-primary border-b-2 border-primary pb-1 hover:opacity-80 transition-all scale-95 active:duration-100" href="#">Proyectos</a>
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300 hover:opacity-80 transition-all scale-95 active:duration-100" href="#">Nosotros</a>
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300 hover:opacity-80 transition-all scale-95 active:duration-100" href="#">Servicios</a>
+</div>
+<a class="hidden md:inline-flex bg-primary-container text-on-primary-container px-6 py-3 font-label-sm text-label-sm uppercase tracking-widest hover:bg-surface-tint transition-colors duration-300" href="#">Contacto</a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</nav>
+<!-- Main Content -->
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-16 md:mb-24 text-center md:text-left">
+<h1 class="font-display-lg text-headline-xl md:text-display-lg text-primary mb-6">Nuestros Proyectos</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Un portafolio de solidez estructural y belleza arquitectónica. Diseños concebidos para perdurar, espacios creados para inspirar.
+            </p>
+</header>
+<!-- Filter Bar -->
+<div class="flex flex-wrap justify-center md:justify-start gap-8 mb-16 border-b border-subtle-gold/20 pb-4">
+<button class="filter-btn active font-label-sm text-label-sm uppercase tracking-widest pb-2 transition-colors duration-300">Residencial</button>
+<button class="filter-btn font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary pb-2 transition-colors duration-300">Comercial</button>
+<button class="filter-btn font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary pb-2 transition-colors duration-300">En construcción</button>
+<button class="filter-btn font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary pb-2 transition-colors duration-300">Entregados</button>
+</div>
+<!-- Project Grid (Bento/Asymmetric style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Project 1: Apolo (Spans 8 columns) -->
+<div class="md:col-span-8 group relative overflow-hidden h-[500px] md:h-[700px] bg-surface-container-high ghost-border">
+<img alt="Proyecto Apolo" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A highly realistic architectural render of a modern, multi-story luxury apartment building at twilight. The structure features exposed concrete, deep warm wood accents on the balconies, and extensive lush green planting cascading from terraces. The building is illuminated from within, showcasing large floor-to-ceiling windows. The ground floor has a prominent, angular gold-toned entrance canopy. High contrast, prestigious corporate modern aesthetic, shot from street level." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDROQLOqvH_NTJxWBKTHQdEI7y-4wcnzpWKaHWCvSGrJXmnXyTq7EdTOqkIB53tIqVGTO74PEkGezd18vmrouD33LtohMrmWxiGp5SjLzC5Q241b9bgNQW9oVLmRDENF8Axo4FywjF9rYNt722ZyxIjfqtiEOFKJqKnNj6PtSAZvTTlbk9AVRVz66fQvto_4a0neqNYEazlcSJfFCWJ5X4MjnbWopQwkUk7YAM7lUAqcOyvNPRGnTU6PRyQl5DMqDcZH5pwyG5kciA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 glass-panel translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+<div class="flex justify-between items-end">
+<div>
+<span class="inline-block border border-subtle-gold px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary mb-3">En construcción</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Apolo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                                Copacabana
+                            </p>
+</div>
+<div class="text-right">
+<p class="font-title-md text-title-md text-primary">85,24m²</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Apartamentos</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2: Las Violetas (Spans 4 columns) -->
+<div class="md:col-span-4 group relative overflow-hidden h-[500px] md:h-[700px] bg-surface-container-high ghost-border">
+<img alt="Proyecto Las Violetas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking architectural render of a mid-rise residential building in a temperate climate setting. Six floors high, featuring clean orthogonal lines, dark charcoal facades with vertical wooden louvers, and a sleek modern aesthetic. The sky is overcast yet bright, casting a soft, diffuse light over the deep black and subtle gold details of the structure. Prestigious, timeless architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ZFdmeTPkiLZSCMB-jGmXox0a9GsBniz-JWPvEJ5MCPdNN0xhQOVAgKQm1kzU7tJs_0j_9dvLK8BlH_2oRatyyZ5fFa6Qqe4D4l-ZLoLGfo8feFpVWrwgXHcrtVlIgWSgNms50dVP1VrtRFTWBq0L5mlRUTlYLLJF7q8UF113bhYiwNNe-W1YjONNTSLh4qed7a04jt25XqgnpEu-S-Ki3wWPVNSFHWSirLQsJZzcNfX77KaSGrY6r9EIizeWmrpUxgPZBBJXXKo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 glass-panel translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+<div>
+<span class="inline-block border border-subtle-gold px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary mb-3">Residencial</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Las Violetas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                            Carmen de Viboral
+                        </p>
+<div class="flex gap-4 border-t border-subtle-gold/20 pt-4">
+<div>
+<span class="block font-title-md text-title-md text-primary">6</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Pisos</span>
+</div>
+<div>
+<span class="block font-title-md text-title-md text-primary">18</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Aptos</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 3: Atlantis (Spans 6 columns) -->
+<div class="md:col-span-6 group relative overflow-hidden h-[400px] md:h-[600px] bg-surface-container-high ghost-border mt-8 md:mt-0">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An elegant, modern 6-story residential building design named Atlantis. The facade is characterized by expansive glass walls, minimalist black steel framing, and subtle gold accent panels. Set against a deep, atmospheric evening sky. The lighting highlights the uncompromising structural integrity and tactile nature of the materials. Corporate modern, authoritative design aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5X-Y1KiMID-86DUKICzEpgXi6J9itK3TQvFYsBKyDddmA_MnQQd40gdw1UlUftdgxbwQJMaM98GPU6GAVth4nEKhgZUs9lt4tpVEEESMeodzWXHvJMiab5NrIkSeQnBcy5h2NrWTek1kFNSyV9VXV8JEP8oU1zcmGO41jj5DO8r907gpVUGRWWgMtMicSLGASbZo86d7Wqfwf1oXbDzj2wtmQUt3uG1cWYhf3P4TrIiYA4SuF8cWEZULCRsN19IQcz5ngoy6cSL4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/40 to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<span class="inline-block border border-subtle-gold px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary mb-3">Entregado</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Atlantis</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                        Copacabana
+                    </p>
+<div class="flex gap-6">
+<span class="font-body-md text-body-md text-on-surface">6 Pisos</span>
+<span class="font-body-md text-body-md text-on-surface">15 Apartamentos</span>
+</div>
+</div>
+</div>
+<!-- Project 4: Torre Bonaire (Spans 6 columns) -->
+<div class="md:col-span-6 group relative overflow-hidden h-[400px] md:h-[600px] bg-surface-container-high ghost-border mt-8 md:mt-0">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated architectural visualization of Torre Bonaire, a residential tower. The design features a heavy, monumental base transitioning into a sleek, dark-toned upper structure with strategic gold reveals. Surrounded by minimal, structured landscaping. The image uses high-contrast lighting to emphasize the grand structural grid and premium materials. High-end, prestigious architectural mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCW-vS0SOFH380cR0GLK-9Ax92FgUs9o68919czW-c3pFJ2kvDwX4etUrQZZ3gG4RDopyWvqAlSPTT3ps9L8b8at9ATE9xFULxDJLgwllkA4S32vzANK2axuoZW3gwcSQDUsP6JexZogw9fNs3rl3DC60mKCCwarli_YSjHPSkQEOfYWAgtORExMfoOvSezDpfSycMKVRMtCq5xLdJuZ2f_EhGVwso3coXZlE-UT9S7PteaL8zl2voF7HaRRPC1ekeB12JpOA2S3G8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/40 to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<span class="inline-block border border-subtle-gold px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary mb-3">Residencial</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Torre Bonaire</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                        Carmen de Viboral
+                    </p>
+<div class="flex gap-6">
+<span class="font-body-md text-body-md text-on-surface">6 Pisos</span>
+<span class="font-body-md text-body-md text-on-surface">14 Apartamentos</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (WhatsApp FAB) -->
+<a class="fixed bottom-8 right-8 rounded-full h-16 w-16 bg-primary text-on-primary shadow-xl flex items-center justify-center z-50 hover:scale-110 hover:bg-primary-container transition-transform scale-90 active:duration-75" href="#" title="WhatsApp Direct - Hable con un asesor">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-background dark:bg-background border-t border-subtle-gold/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<span class="font-display-lg text-headline-lg text-primary block mb-6">Torrefuerte</span>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">© 2024 Constructora Torrefuerte. Todos los derechos reservados.</p>
+</div>
+<div class="md:col-span-3 flex flex-wrap justify-start md:justify-end gap-8 items-start pt-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:text-subtle-gold transition-colors" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:text-subtle-gold transition-colors" href="#">Facebook</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:text-subtle-gold transition-colors" href="#">WhatsApp</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:text-subtle-gold transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                    Copacabana Office
+                </a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple filter interaction for visual feedback
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'text-primary', 'border-b-2', 'border-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                this.classList.remove('text-on-surface-variant');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body></html>

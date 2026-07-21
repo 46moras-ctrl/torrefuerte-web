@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Servicios - Constructora Torrefuerte</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "primary": "#e9c176",
+                        "surface": "#16130e",
+                        "background": "#16130e",
+                        "antique-white": "#F8F1E6",
+                        "surface-bright": "#3d3933",
+                        "outline": "#9a8f80",
+                        "inverse-primary": "#775a19",
+                        "on-secondary-fixed-variant": "#474746",
+                        "inverse-surface": "#e9e1d8",
+                        "on-tertiary-container": "#233a65",
+                        "on-surface": "#e9e1d8",
+                        "surface-tint": "#e9c176",
+                        "tertiary-fixed-dim": "#b0c6f9",
+                        "on-background": "#e9e1d8",
+                        "on-secondary-container": "#b7b5b4",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#173059",
+                        "on-primary": "#412d00",
+                        "on-primary-container": "#4e3700",
+                        "surface-container-highest": "#38342e",
+                        "outline-variant": "#4e4639",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#38342e",
+                        "on-tertiary-fixed": "#001a41",
+                        "surface-container-high": "#2d2924",
+                        "charcoal-stone": "#2D2926",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "on-secondary": "#313030",
+                        "on-surface-variant": "#d1c5b4",
+                        "on-tertiary-fixed-variant": "#304671",
+                        "tertiary-container": "#8fa5d6",
+                        "primary-fixed-dim": "#e9c176",
+                        "on-primary-fixed": "#261900",
+                        "primary-container": "#c5a059",
+                        "tertiary": "#b0c6f9",
+                        "surface-container-low": "#1e1b16",
+                        "primary-fixed": "#ffdea5",
+                        "surface-container-lowest": "#110e09",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#16130e",
+                        "secondary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#34302a",
+                        "deep-onyx": "#000000",
+                        "surface-container": "#231f1a",
+                        "subtle-gold": "#8E733F"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "margin-tablet": "40px",
+                        "section-gap": "160px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-xl": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "display-lg": ["84px", { "lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "headline-xl": ["60px", { "lineHeight": "68px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #16130e; /* Fallback */
+        }
+        /* Custom scrollbar for horizontal scrolling on services */
+        .service-scroll-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        .service-scroll-container::-webkit-scrollbar-track {
+            background: #1e1b16; 
+        }
+        .service-scroll-container::-webkit-scrollbar-thumb {
+            background: #8E733F; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-subtle-gold/20 transition-all duration-300" id="main-nav">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter" href="#">Torrefuerte</a>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#">Inicio</a>
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#">Proyectos</a>
+<a class="font-title-md text-title-md tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#">Nosotros</a>
+<a class="font-title-md text-title-md tracking-wider text-primary border-b-2 border-primary pb-1" href="#">Servicios</a>
+<a class="ml-4 px-6 py-3 bg-primary-container text-deep-onyx font-label-sm text-label-sm uppercase tracking-widest hover:bg-subtle-gold transition-colors duration-300" href="#">Contacto</a>
+</div>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Header Section -->
+<header class="pt-[140px] md:pt-[200px] pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 md:col-start-2">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-6">Nuestra Experiencia,<br/>Su Visión Materializada.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Ofrecemos un espectro completo de servicios constructivos, caracterizados por una precisión técnica implacable y una dedicación estética inquebrantable. Cada proyecto es abordado con la seriedad que demanda la permanencia arquitectónica.
+                </p>
+</div>
+</div>
+</header>
+<!-- Main Content: Services -->
+<main class="w-full pb-section-gap">
+<!-- Service 1: Construcción y ejecución -->
+<section class="relative h-[80vh] min-h-[600px] w-full group overflow-hidden mb-8 md:mb-16">
+<div class="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A sprawling, high-end residential construction site in progress, set against a dramatic mountain landscape at dusk. The structural concrete pillars and steel rebar are visible, glowing warmly under temporary amber site lighting. The scene conveys massive scale, architectural permanence, and raw structural integrity in a corporate modern style with deep shadows and gold-toned light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwcVieHFr9pbHZTMDg-ZGLN__L-R7tHPtf1zsnOtZckOJiB7OaYLWASsL1nIlU0a2YMTelRWn7INiRYX0aG6Q6gKbpQpRTE_tYkZGudJDhkAkPGNVn0Zohpe7gdUW7sB_RX-4pG8nS1RjCZHkXQExBBo_oVGbz234DfNWYsh6XPFL0V_fUTNcgZx6QJV_nBpTXokZcGWwd_1_vxEABVsoZthZI8RPfSwfSjbB7g3OBmoNIuafsl1RmmLs_hW5P5vyrVjwcO2PgzeY"/>
+</div>
+<!-- Glassmorphic Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/60 to-transparent"></div>
+<div class="absolute inset-0 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col justify-end pb-16 md:pb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 flex flex-col items-start">
+<span class="font-display-lg text-headline-xl text-subtle-gold/40 mb-2">01</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Construcción y Ejecución</h2>
+<div class="w-12 h-[1px] bg-primary mb-6"></div>
+<div class="backdrop-blur-md bg-surface-container/30 p-6 md:p-8 border border-subtle-gold/20 max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                                Ejecutamos obras civiles y arquitectónicas con un rigor milimétrico. Desde la cimentación hasta los acabados finales, nuestra gestión de obra garantiza la fidelidad absoluta a los planos, empleando materiales de la más alta especificación y técnicas constructivas de vanguardia para asegurar solidez y durabilidad.
+                            </p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest text-primary hover:text-on-surface transition-colors" href="#">
+                                Explorar Portafolio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service 2: Reformas y demoliciones -->
+<section class="relative h-[80vh] min-h-[600px] w-full group overflow-hidden mb-8 md:mb-16">
+<div class="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A sophisticated interior space undergoing a high-end demolition and renovation. Exposed brickwork and raw concrete structural elements are juxtaposed with a pristine, newly installed minimalist glass wall. Natural light streams in from large windows, creating high-contrast shadows. The atmosphere is industrial yet luxurious, reflecting a transformative corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkmLM7Rq6KoxFP0BYtLD9tVq3_SQyqzXiiCT5SV3f_Ew44surXEeMLdplwhalcUlRDHp-PE5rfjt9nBsUBLibxc8LBxG5SnZA4NvP2_3sudbbtHVDBM97wEfGV-24LtJBUA01wptLECWGGRPaKatBAmmdbqtYShPz4gMYeYG6KC0RrxR2kEz5bqezzhM5n5MJKGWwFnwskKbOqfq9rDGsfrUyGNTHRP1G-gZkLrUOEnoV22D7cKFUUFs8t5VMETjRS8X9K8ng70_0"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/60 to-transparent"></div>
+<div class="absolute inset-0 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col justify-end pb-16 md:pb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 md:col-start-5 flex flex-col items-start md:items-end md:text-right">
+<span class="font-display-lg text-headline-xl text-subtle-gold/40 mb-2">02</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Reformas y Demoliciones</h2>
+<div class="w-12 h-[1px] bg-primary mb-6"></div>
+<div class="backdrop-blur-md bg-surface-container/30 p-6 md:p-8 border border-subtle-gold/20 max-w-3xl text-left">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                                Intervenimos espacios existentes con precisión quirúrgica. Realizamos demoliciones controladas y renovaciones integrales que respetan la integridad estructural mientras redefinen la funcionalidad y estética del entorno. Transformamos el patrimonio construido para adaptarlo a las exigencias contemporáneas.
+                            </p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest text-primary hover:text-on-surface transition-colors" href="#">
+                                Ver Intervenciones <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service 3: Consultoría de construcción -->
+<section class="relative h-[80vh] min-h-[600px] w-full group overflow-hidden mb-8 md:mb-16">
+<div class="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A macro shot of architectural blueprints spread out on a heavy oak drafting table, illuminated by a warm, focused desk lamp. A brass compass and a metallic ruler lie beside rolled plans. The background is a deeply shadowed, prestigious office environment. The style emphasizes authority, meticulous planning, and professional corporate modernism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRcEmbV7QV2VGvuIOZPknH2oWdwb1VyNJ3TkbUnq6xFgTVrJgjfhBaFum2IEEx9aBxt3lsjR89G67NAG-zon-pKzUMvGgLC2pvjMB4D-SXDbfJQLvwg7t3EkAG-JiCZDF3Qc72oFvB8VsYy043PdjEc25w-cFbuzsEVSYEJ_skMrVeJpJCqRr4vV9dYbs8yHv3awnze6xelUnHsrU9WMPO8VVl10lIVITeyBofs-nKFuBRDbVJR4hPWRmohaL0vmOcBqEvJgaJ468"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/60 to-transparent"></div>
+<div class="absolute inset-0 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col justify-end pb-16 md:pb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 flex flex-col items-start">
+<span class="font-display-lg text-headline-xl text-subtle-gold/40 mb-2">03</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Consultoría de Construcción</h2>
+<div class="w-12 h-[1px] bg-primary mb-6"></div>
+<div class="backdrop-blur-md bg-surface-container/30 p-6 md:p-8 border border-subtle-gold/20 max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                                Proveemos asesoramiento estratégico integral para inversores y desarrolladores. Desde la viabilidad financiera y análisis de riesgos hasta la optimización de recursos y normatividad. Nuestro expertise técnico asegura la toma de decisiones informadas que maximizan la rentabilidad y el éxito del proyecto.
+                            </p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest text-primary hover:text-on-surface transition-colors" href="#">
+                                Agendar Asesoría <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service 4: Diseño arquitectónico -->
+<section class="relative h-[80vh] min-h-[600px] w-full group overflow-hidden">
+<div class="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A striking exterior view of a modernist luxury villa at night, featuring expansive floor-to-ceiling glass, board-formed concrete walls, and rich wood cladding. The interior lighting casts a warm, inviting glow over the dark, manicured landscape. The composition is highly architectural, emphasizing strong geometric lines and a premium, exclusive lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb--8nqW9PdZot5Stou0uvo_oV2HSpEmDI2jXqrX0UXNJLKsEsR2nZsOm3JKGNTLUj9zoO3PVnZT_gpsmY9tumx9CP00ZFd1KbRazLuXEyp0MWtKtvaKR89I7_g8WIKNFgJISya8tjAan_8s1s4HQ9dCxq2RzYqKykQXxSCWDwjyjfOY2hgDWJq9PcLvf-HABicYB8MxRMER-bkt7X1bIk6ANfW1irF2miOHO4Zky1ZduldYIb5ykfr43bHyvEPhOMKiRJuHt9IhA"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/60 to-transparent"></div>
+<div class="absolute inset-0 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col justify-end pb-16 md:pb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 md:col-start-5 flex flex-col items-start md:items-end md:text-right">
+<span class="font-display-lg text-headline-xl text-subtle-gold/40 mb-2">04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Diseño Arquitectónico</h2>
+<div class="w-12 h-[1px] bg-primary mb-6"></div>
+<div class="backdrop-blur-md bg-surface-container/30 p-6 md:p-8 border border-subtle-gold/20 max-w-3xl text-left">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                                Conceptualizamos espacios que trascienden la utilidad para convertirse en obras de arte habitables. Nuestro estudio de diseño fusiona la proporción clásica con el minimalismo contemporáneo, creando atmósferas de prestigio y confort absoluto, siempre en diálogo con su entorno natural o urbano.
+                            </p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest text-primary hover:text-on-surface transition-colors" href="#">
+                                Descubrir Visión <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- SideNavBar (WhatsApp FAB) -->
+<a aria-label="WhatsApp Direct" class="fixed bottom-8 right-8 rounded-full h-16 w-16 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest shadow-lg shadow-xl hover:scale-110 hover:bg-primary-container transition-transform scale-90 active:duration-75 flex items-center justify-center z-50 group" href="#">
+<span class="material-symbols-outlined text-3xl group-hover:animate-pulse">chat</span>
+</a>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-background dark:bg-background border-t border-subtle-gold/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<span class="font-display-lg text-headline-lg text-primary block mb-6">Torrefuerte</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                    Edificando el futuro con solidez y prestigio.
+                </p>
+</div>
+<div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Contacto</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-subtle-gold transition-colors" href="#">WhatsApp</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-subtle-gold transition-colors" href="#">Copacabana Office</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Social</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-subtle-gold transition-colors" href="#">Instagram</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-subtle-gold transition-colors" href="#">Facebook</a></li>
+</ul>
+</div>
+<div class="flex items-end md:justify-end">
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                        © 2024 Constructora Torrefuerte. Todos los derechos reservados.
+                    </p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll effect for top nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-surface/95');
+                nav.classList.remove('bg-surface/80');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-surface/95');
+                nav.classList.add('bg-surface/80');
+            }
+        });
+    </script>
+</body></html>
