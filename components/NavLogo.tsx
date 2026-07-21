@@ -14,18 +14,28 @@ const RIGHT_ITEMS = [
 ];
 const MOBILE_ITEMS = [...LEFT_ITEMS, ...RIGHT_ITEMS];
 
-const GLASS: React.CSSProperties = {
+const GLASS_DARK: React.CSSProperties = {
   background: "rgba(0,0,0,0.4)",
   backdropFilter: "blur(10px)",
   WebkitBackdropFilter: "blur(10px)",
   border: "1px solid rgba(255,255,255,0.12)",
   boxShadow: "0 8px 40px rgba(0,0,0,0.4)",
 };
+const GLASS_LIGHT: React.CSSProperties = {
+  background: "rgba(255,255,255,0.6)",
+  backdropFilter: "blur(10px)",
+  WebkitBackdropFilter: "blur(10px)",
+  border: "1px solid rgba(0,0,0,0.08)",
+  boxShadow: "0 8px 40px rgba(0,0,0,0.12)",
+};
 
-function itemClass(active: boolean) {
-  return `block px-3 py-2 text-center text-[11px] tracking-[0.18em] uppercase whitespace-nowrap transition-colors duration-200 ${
-    active ? "text-primary" : "text-on-surface-variant hover:text-primary"
-  }`;
+function itemClass(active: boolean, light: boolean) {
+  const base =
+    "block px-3 py-2 text-center text-[11px] tracking-[0.18em] uppercase whitespace-nowrap transition-colors duration-200";
+  if (light) {
+    return `${base} ${active ? "text-[#a07830]" : "text-[#3a3a3a] hover:text-[#a07830]"}`;
+  }
+  return `${base} ${active ? "text-primary" : "text-on-surface-variant hover:text-primary"}`;
 }
 
 export default function NavLogo() {
@@ -33,6 +43,10 @@ export default function NavLogo() {
   const pathname = usePathname();
   const router = useRouter();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // La única pantalla clara es /proyectos (las galerías siguen oscuras)
+  const isLight = pathname === "/proyectos";
+  const GLASS = isLight ? GLASS_LIGHT : GLASS_DARK;
 
   const handleEnter = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -57,6 +71,7 @@ export default function NavLogo() {
   const logo = (
     <button
       aria-label="Torre Fuerte — inicio"
+      aria-expanded={open}
       onClick={onLogoClick}
       className="group flex-shrink-0 transition-transform duration-300 hover:scale-[1.06] cursor-pointer"
     >
@@ -66,21 +81,27 @@ export default function NavLogo() {
         width={80}
         height={54}
         priority
-        className="h-[46px] md:h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] transition-[filter] duration-300 group-hover:drop-shadow-[0_0_16px_rgba(201,168,76,0.6)]"
+        className={`h-[46px] md:h-[52px] w-auto object-contain transition-[filter] duration-300 group-hover:drop-shadow-[0_0_16px_rgba(201,168,76,0.6)] ${
+          isLight
+            ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]"
+            : "drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
+        }`}
       />
     </button>
   );
 
+  const itemStyle = { fontFamily: "var(--font-raleway)", fontWeight: 300 } as const;
+
   return (
     <div className="fixed left-1/2 -translate-x-1/2 top-[70px] md:top-[80px] z-[9990]">
-      {/* ─── Desktop: despliegue LATERAL, logo al centro ─── */}
+      {/* ─── Desktop: un solo panel glass que acoge el logo ─── */}
       <div
         className="hidden md:block relative"
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
       >
         <div className="relative flex items-center justify-center">
-          {/* Izquierda: Proyectos */}
+          {/* Panel IZQUIERDA: Proyectos */}
           <AnimatePresence>
             {open && (
               <motion.nav
@@ -103,8 +124,8 @@ export default function NavLogo() {
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={itemClass(pathname === item.href)}
-                      style={{ fontFamily: "var(--font-raleway)", fontWeight: 300 }}
+                      className={itemClass(pathname === item.href, isLight)}
+                      style={itemStyle}
                     >
                       {item.label}
                     </Link>
@@ -114,10 +135,10 @@ export default function NavLogo() {
             )}
           </AnimatePresence>
 
-          {/* Logo (centro fijo) */}
+          {/* Logo (centro, siempre visible — es el que abre el menú) */}
           {logo}
 
-          {/* Derecha: Contáctanos · Quiénes somos */}
+          {/* Panel DERECHA: Contáctanos · Quiénes somos */}
           <AnimatePresence>
             {open && (
               <motion.nav
@@ -140,8 +161,8 @@ export default function NavLogo() {
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={itemClass(pathname === item.href)}
-                      style={{ fontFamily: "var(--font-raleway)", fontWeight: 300 }}
+                      className={itemClass(pathname === item.href, isLight)}
+                      style={itemStyle}
                     >
                       {item.label}
                     </Link>
@@ -178,8 +199,8 @@ export default function NavLogo() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={itemClass(pathname === item.href)}
-                    style={{ fontFamily: "var(--font-raleway)", fontWeight: 300 }}
+                    className={itemClass(pathname === item.href, isLight)}
+                    style={itemStyle}
                   >
                     {item.label}
                   </Link>

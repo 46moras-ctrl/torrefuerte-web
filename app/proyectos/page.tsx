@@ -9,7 +9,7 @@ interface Card {
   name: string;
   location: string;
   details: string;
-  images: [string, string, string]; // 3 imágenes del proyecto
+  images: [string, string, string]; // 3 imágenes horizontales del proyecto
 }
 
 const CARDS: Card[] = [
@@ -19,9 +19,9 @@ const CARDS: Card[] = [
     location: "Carmen de Viboral, Antioquia",
     details: "6 pisos · 18 apartamentos",
     images: [
-      "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&q=80",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80",
+      "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=520&fit=crop&q=80",
     ],
   },
   {
@@ -30,9 +30,9 @@ const CARDS: Card[] = [
     location: "Barrio Mojón, Copacabana",
     details: "6 pisos · 15 apartamentos",
     images: [
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80",
-      "https://images.unsplash.com/photo-1522771739644-6d77b34e87b3?w=600&q=80",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1522771739644-6d77b34e87b3?w=800&h=520&fit=crop&q=80",
     ],
   },
   {
@@ -41,9 +41,9 @@ const CARDS: Card[] = [
     location: "Copacabana, Antioquia",
     details: "85m² · 3 habitaciones · 2 balcones",
     images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80",
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&h=520&fit=crop&q=80",
     ],
   },
   {
@@ -52,9 +52,9 @@ const CARDS: Card[] = [
     location: "Carmen de Viboral, Antioquia",
     details: "6 pisos · 14 unidades",
     images: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80",
-      "https://images.unsplash.com/photo-1522771739644-6d77b34e87b3?w=600&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80",
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1522771739644-6d77b34e87b3?w=800&h=520&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=520&fit=crop&q=80",
     ],
   },
 ];
@@ -78,25 +78,34 @@ export default function ProyectosPage() {
   }, []);
 
   return (
-    <main className="bg-[#0a0a0a] w-full min-h-screen flex flex-col md:fixed md:inset-0 md:h-screen md:w-screen md:overflow-hidden">
-      {/* ── FRANJA SUPERIOR: TORRE FUERTE (+ logo-nav global debajo) ── */}
-      <header className="flex-shrink-0 text-center pt-7 min-h-[150px]">
-        <h1
-          style={{
-            fontFamily: "var(--font-italiana)",
-            fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
-            color: "#c9a84c",
-            letterSpacing: "4px",
-          }}
-        >
-          TORRE FUERTE
-        </h1>
+    <main className="bg-white w-full min-h-screen flex flex-col md:fixed md:inset-0 md:h-screen md:w-screen md:overflow-hidden">
+      {/* ── FRANJA SUPERIOR: "PROYECTOS" en marquee horizontal ── */}
+      <header
+        className="flex-shrink-0 relative overflow-hidden min-h-[150px] flex items-center"
+        aria-label="Proyectos"
+      >
+        <div className="animate-marquee flex" style={{ width: "max-content" }} aria-hidden="true">
+          {[0, 1].map((k) => (
+            <span
+              key={k}
+              style={{
+                fontFamily: "var(--font-italiana)",
+                fontSize: "clamp(60px, 11vw, 130px)",
+                color: "rgba(26,26,26,0.14)",
+                lineHeight: 1.1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              PROYECTOS&nbsp;&nbsp;PROYECTOS&nbsp;&nbsp;
+            </span>
+          ))}
+        </div>
       </header>
 
       {/* ── FRANJA CENTRAL: carrusel horizontal ── */}
       <div
         ref={containerRef}
-        className="no-scrollbar flex-1 flex flex-col md:flex-row md:items-center gap-8 md:gap-10 px-6 md:px-16 py-2 md:py-0 md:overflow-x-auto md:overflow-y-hidden"
+        className="no-scrollbar flex-1 flex flex-col md:flex-row md:items-center gap-10 md:gap-12 px-6 md:px-16 py-2 md:py-0 md:overflow-x-auto md:overflow-y-hidden"
       >
         {CARDS.map((card, i) => (
           <motion.div
@@ -104,16 +113,16 @@ export default function ProyectosPage() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.15, duration: 0.6, ease: "easeOut" }}
-            className="w-full aspect-square md:aspect-auto md:w-[460px] md:min-w-[420px] md:max-w-[500px] md:shrink-0 md:h-[70%]"
+            className="w-full aspect-[3/2] md:aspect-auto md:w-[680px] md:min-w-[560px] md:max-w-[720px] md:shrink-0 md:h-[70%]"
           >
-            {/* Grilla 2×2: 3 imágenes (links) + texto abajo-derecha */}
-            <div className="group grid grid-cols-2 grid-rows-2 gap-[2px] h-full bg-[#1a1a1a] border border-[#1a1a1a] hover:border-[#c9a84c] transition-colors duration-300">
+            {/* Grilla 2×2: 3 imágenes horizontales (links) + texto abajo-derecha, sin recuadro */}
+            <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 h-full">
               {card.images.map((src, ii) => (
                 <Link
                   key={ii}
                   href={`/proyectos/${card.slug}`}
                   aria-label={`Ver ${card.name}`}
-                  className="group/cell relative overflow-hidden bg-[#111111] cursor-pointer"
+                  className="group/cell relative overflow-hidden bg-[#f2f2f2] cursor-pointer"
                 >
                   <img
                     src={src}
@@ -122,17 +131,17 @@ export default function ProyectosPage() {
                     loading={i === 0 ? "eager" : "lazy"}
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover/cell:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover/cell:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-black/0 group-hover/cell:bg-black/15 transition-colors duration-300" />
                 </Link>
               ))}
 
               {/* Celda de texto (abajo-derecha) */}
-              <div className="flex flex-col justify-center bg-[#111111] p-4 md:p-5">
+              <div className="flex flex-col justify-center px-2 md:px-3">
                 <h2
                   style={{
                     fontFamily: "var(--font-italiana)",
-                    fontSize: "clamp(1rem, 1.5vw, 1.3rem)",
-                    color: "#f5f0e8",
+                    fontSize: "clamp(1rem, 1.5vw, 1.35rem)",
+                    color: "#1a1a1a",
                     lineHeight: 1.15,
                   }}
                 >
@@ -144,7 +153,7 @@ export default function ProyectosPage() {
                     fontFamily: "var(--font-raleway)",
                     fontWeight: 300,
                     fontSize: "12px",
-                    color: "#888888",
+                    color: "#9a8f80",
                     letterSpacing: "1px",
                   }}
                 >
@@ -156,7 +165,7 @@ export default function ProyectosPage() {
                     fontFamily: "var(--font-raleway)",
                     fontWeight: 300,
                     fontSize: "12px",
-                    color: "#aaaaaa",
+                    color: "#6a6a6a",
                     letterSpacing: "0.5px",
                   }}
                 >
@@ -177,7 +186,7 @@ export default function ProyectosPage() {
             fontFamily: "var(--font-raleway)",
             fontSize: "13px",
             letterSpacing: "3px",
-            color: "#888888",
+            color: "#1a1a1a",
           }}
         >
           <span className="transition-colors duration-300 group-hover:text-[#c9a84c]">
