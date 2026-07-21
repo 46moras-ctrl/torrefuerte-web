@@ -137,7 +137,7 @@ export default function IntroSplash({ onComplete }: Props) {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
             >
-              Click para edificar tus sueños a tu medida
+              Edifica tus sueños con nosotros
             </motion.p>
           </>
         )}

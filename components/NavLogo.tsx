@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import TextScramble from "@/components/TextScramble";
 
 // Menú: Proyectos · [logo] · Contáctanos · Quiénes somos
 const LEFT_ITEMS = [{ href: "/proyectos", label: "Proyectos" }];
@@ -37,6 +38,8 @@ function itemClass(active: boolean, light: boolean) {
   }
   return `${base} ${active ? "text-primary" : "text-on-surface-variant hover:text-primary"}`;
 }
+
+const itemStyle = { fontFamily: "var(--font-raleway)", fontWeight: 300 } as const;
 
 export default function NavLogo() {
   const [open, setOpen] = useState(false);
@@ -90,87 +93,70 @@ export default function NavLogo() {
     </button>
   );
 
-  const itemStyle = { fontFamily: "var(--font-raleway)", fontWeight: 300 } as const;
+  /* Item de menú con efecto scramble al hover */
+  const navItem = (item: { href: string; label: string }) => (
+    <Link
+      href={item.href}
+      onClick={() => setOpen(false)}
+      className={itemClass(pathname === item.href, isLight)}
+      style={itemStyle}
+    >
+      <TextScramble text={item.label} />
+    </Link>
+  );
 
   return (
     <div className="fixed left-1/2 -translate-x-1/2 top-[70px] md:top-[80px] z-[9990]">
-      {/* ─── Desktop: un solo panel glass que acoge el logo ─── */}
+      {/* ─── Desktop: UNA sola barra glass continua que incluye el logo ─── */}
       <div
-        className="hidden md:block relative"
+        className="hidden md:block"
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
       >
-        <div className="relative flex items-center justify-center">
-          {/* Panel IZQUIERDA: Proyectos */}
-          <AnimatePresence>
-            {open && (
-              <motion.nav
-                key="left"
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 16 }}
-                transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute right-full top-1/2 -translate-y-1/2 mr-3 flex items-center gap-5 px-5 py-3"
-                style={GLASS}
-              >
-                {LEFT_ITEMS.map((item, i) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: 12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 12 }}
-                    transition={{ delay: (LEFT_ITEMS.length - 1 - i) * 0.06 + 0.04, duration: 0.22 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={itemClass(pathname === item.href, isLight)}
-                      style={itemStyle}
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.nav>
-            )}
-          </AnimatePresence>
+        <div className="relative flex items-center px-5 py-2.5">
+          {/* Fondo glass único — envuelve items + logo en un solo borde continuo */}
+          <motion.div
+            className="absolute inset-0"
+            style={GLASS}
+            initial={false}
+            animate={{ opacity: open ? 1 : 0 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+          />
 
-          {/* Logo (centro, siempre visible — es el que abre el menú) */}
-          {logo}
+          {/* Grupo IZQUIERDA: Proyectos */}
+          <motion.div
+            className="relative z-10 flex items-center overflow-hidden"
+            initial={false}
+            animate={{
+              maxWidth: open ? 220 : 0,
+              opacity: open ? 1 : 0,
+              marginRight: open ? 8 : 0,
+            }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            {LEFT_ITEMS.map((item) => (
+              <div key={item.href}>{navItem(item)}</div>
+            ))}
+          </motion.div>
 
-          {/* Panel DERECHA: Contáctanos · Quiénes somos */}
-          <AnimatePresence>
-            {open && (
-              <motion.nav
-                key="right"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute left-full top-1/2 -translate-y-1/2 ml-3 flex items-center gap-5 px-5 py-3"
-                style={GLASS}
-              >
-                {RIGHT_ITEMS.map((item, i) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -12 }}
-                    transition={{ delay: i * 0.06 + 0.04, duration: 0.22 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={itemClass(pathname === item.href, isLight)}
-                      style={itemStyle}
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.nav>
-            )}
-          </AnimatePresence>
+          {/* Logo (centro, siempre visible — abre el menú / va a Home) */}
+          <div className="relative z-10">{logo}</div>
+
+          {/* Grupo DERECHA: Contáctanos · Quiénes somos */}
+          <motion.div
+            className="relative z-10 flex items-center gap-2 overflow-hidden"
+            initial={false}
+            animate={{
+              maxWidth: open ? 380 : 0,
+              opacity: open ? 1 : 0,
+              marginLeft: open ? 8 : 0,
+            }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            {RIGHT_ITEMS.map((item) => (
+              <div key={item.href}>{navItem(item)}</div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
@@ -196,14 +182,7 @@ export default function NavLogo() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ delay: i * 0.05 + 0.03, duration: 0.2 }}
                 >
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={itemClass(pathname === item.href, isLight)}
-                    style={itemStyle}
-                  >
-                    {item.label}
-                  </Link>
+                  {navItem(item)}
                 </motion.div>
               ))}
             </motion.nav>

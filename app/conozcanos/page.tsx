@@ -1,24 +1,11 @@
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  useMotionValue,
-  useSpring,
-  animate,
-} from "framer-motion";
-import Link from "next/link";
+import { motion, useInView } from "framer-motion";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
-import GiantReveal from "@/components/GiantReveal";
-import TextScramble from "@/components/TextScramble";
-
-gsap.registerPlugin(ScrollTrigger);
+import BigFooter from "@/components/BigFooter";
 
 /* ─── Timeline data ─────────────────────────────────── */
 const TIMELINE = [
@@ -60,19 +47,13 @@ const TIMELINE = [
   },
 ];
 
-const TEAM_IMAGES = [
-  {
-    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80",
-    alt: "Equipo de Torre Fuerte en obra",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80",
-    alt: "Profesionales revisando planos de construcción",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80",
-    alt: "Reunión profesional del equipo Torre Fuerte",
-  },
+/* Imágenes del slider de la sección Filosofía */
+const PHILOSOPHY_IMAGES = [
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+  "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80",
+  "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80",
+  "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?w=800&q=80",
 ];
 
 /* ═══ MORPH TEXT — efecto repulsión de letras al cursor ═══ */
@@ -113,7 +94,7 @@ function MorphText({ text, className = "" }: { text: string; className?: string 
         const rect = container.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
-        const radius = 120;
+        const radius = 140;
 
         charsRef.current.forEach((el, i) => {
           if (!el) return;
@@ -125,7 +106,7 @@ function MorphText({ text, className = "" }: { text: string; className?: string 
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < radius) {
-            const force = (1 - dist / radius) * 20;
+            const force = (1 - dist / radius) * 24;
             const angle = Math.atan2(dy, dx);
             gsap.to(el, {
               x: Math.cos(angle) * force,
@@ -177,295 +158,241 @@ function MorphText({ text, className = "" }: { text: string; className?: string 
     <div ref={containerRef} className={`cursor-default select-none ${className}`}>
       {lines.map((line, li) => (
         <div key={li} className="flex flex-wrap justify-center">
-          {line.split("").map((char, ci) => {
-            const idx = globalIdx++;
-            return (
-              <span
-                key={`${li}-${ci}`}
-                ref={(el) => {
-                  if (el) charsRef.current[idx] = el;
-                }}
-                className="inline-block will-change-transform"
-                style={{ whiteSpace: char === " " ? "pre" : undefined }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            );
-          })}
+          {/* Cada palabra es un bloque que NO se parte a la mitad */}
+          {line.split(" ").map((word, wi) => (
+            <span
+              key={`${li}-${wi}`}
+              className="inline-flex whitespace-nowrap"
+              style={{ marginRight: "0.28em" }}
+            >
+              {word.split("").map((char, ci) => {
+                const idx = globalIdx++;
+                return (
+                  <span
+                    key={`${li}-${wi}-${ci}`}
+                    ref={(el) => {
+                      if (el) charsRef.current[idx] = el;
+                    }}
+                    className="inline-block will-change-transform"
+                  >
+                    {char}
+                  </span>
+                );
+              })}
+            </span>
+          ))}
         </div>
       ))}
     </div>
   );
 }
 
-/* ═══ COUNTER — animación 0 → target ═══ */
+/* ═══ PHILOSOPHY SLIDER — carrusel automático con crossfade ═══ */
+function PhilosophySlider() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % PHILOSOPHY_IMAGES.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div
+      className="relative w-full overflow-hidden bg-[#111]"
+      style={{ aspectRatio: "3/4", height: "100%" }}
+    >
+      {PHILOSOPHY_IMAGES.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt="Equipo de Torre Fuerte trabajando en obra"
+          draggable={false}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-in-out"
+          style={{ opacity: i === index ? 1 : 0 }}
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ═══ COUNTER — conteo 0 → target al entrar al viewport ═══ */
 function AnimatedCounter({ target }: { target: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const count = useMotionValue(0);
-  const rounded = useSpring(count, { stiffness: 40, damping: 20 });
-  const [display, setDisplay] = useState(0);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (inView) {
-      animate(count, target, { duration: 2, ease: "easeOut" });
-    }
-  }, [inView, count, target]);
+    if (!inView) return;
+    let current = 0;
+    const interval = setInterval(() => {
+      current += 1;
+      setCount(current);
+      if (current >= target) clearInterval(interval);
+    }, 180); // 180ms × target ≈ 1.5s hasta 8
+    return () => clearInterval(interval);
+  }, [inView, target]);
 
-  useEffect(() => {
-    const unsubscribe = rounded.on("change", (v) => {
-      setDisplay(Math.round(v));
-    });
-    return unsubscribe;
-  }, [rounded]);
-
-  return <span ref={ref}>{display}</span>;
+  return <span ref={ref}>{count}</span>;
 }
 
-/* ═══ PARALLAX IMAGE con slide-in ═══ */
-function SlideInImage({ src, alt }: { src: string; alt: string }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-  const scrollRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: scrollRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+/* ═══ TIMELINE SLIDER — un hito a la vez, a pantalla completa ═══ */
+function TimelineSlider() {
+  const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  const item = TIMELINE[index];
+
+  const go = useCallback((d: number) => {
+    setDir(d);
+    setIndex((i) => (i + d + TIMELINE.length) % TIMELINE.length);
+  }, []);
+
+  const enterX = dir >= 0 ? 60 : -60;
 
   return (
-    <motion.div
-      ref={ref}
-      className="relative overflow-hidden w-full"
-      style={{ aspectRatio: "4/5" }}
-      initial={{ opacity: 0, x: 120 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div ref={scrollRef} className="absolute inset-0 overflow-hidden">
-        <motion.img
-          src={src}
-          alt={alt}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ y }}
-          loading="lazy"
-          draggable={false}
-        />
-      </div>
-    </motion.div>
-  );
-}
-
-/* ═══ TEAM IMAGE con parallax y stagger ═══ */
-function TeamImage({ src, alt, delay }: { src: string; alt: string; delay: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-  const imgRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: imgRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-
-  return (
-    <motion.div
-      ref={ref}
-      className="relative overflow-hidden"
-      style={{ aspectRatio: "3/2" }}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div ref={imgRef} className="absolute inset-0 overflow-hidden">
-        <motion.img
-          src={src}
-          alt={alt}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ y }}
-          loading="lazy"
-          draggable={false}
-        />
-      </div>
-    </motion.div>
-  );
-}
-
-/* ═══ HORIZONTAL TIMELINE ═══ */
-function HorizontalTimeline() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-
-  /* Animar la línea y los items al scroll */
-  useGSAP(
-    () => {
-      if (!trackRef.current) return;
-
-      /* Línea se dibuja de izq a der */
-      if (lineRef.current) {
-        gsap.fromTo(
-          lineRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: trackRef.current,
-              start: "top 80%",
-              end: "bottom 60%",
-              scrub: 0.5,
-            },
-          }
-        );
-      }
-
-      /* Cada milestone aparece al scroll */
-      const items = trackRef.current.querySelectorAll(".tl-milestone");
-      items.forEach((item, i) => {
-        gsap.fromTo(
-          item,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-            delay: i * 0.1,
-          }
-        );
-      });
-    },
-    { scope: trackRef }
-  );
-
-  return (
-    <div ref={trackRef} className="relative w-full overflow-x-auto no-scrollbar">
-      {/* Scrollable track */}
-      <div
-        className="relative flex items-start"
+    <div className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden px-6 md:px-16 lg:px-24 py-24">
+      {/* Overline */}
+      <p
+        className="absolute top-24 left-6 md:left-16 lg:left-24"
         style={{
-          minWidth: `${TIMELINE.length * 320}px`,
-          paddingTop: "40px",
-          paddingBottom: "60px",
+          fontFamily: "var(--font-poiret)",
+          fontSize: "12px",
+          letterSpacing: "5px",
+          color: "#c9a84c",
+          textTransform: "uppercase",
         }}
       >
-        {/* Línea horizontal */}
-        <div
-          ref={lineRef}
-          className="absolute left-0 right-0"
+        Nuestra trayectoria
+      </p>
+
+      {/* Número gigante de fondo (derecha) */}
+      <motion.span
+        key={`bg-${index}`}
+        className="absolute pointer-events-none select-none"
+        style={{
+          right: "-3%",
+          top: "50%",
+          transform: "translateY(-50%)",
+          fontFamily: "var(--font-italiana)",
+          fontSize: "clamp(18rem, 44vw, 46rem)",
+          color: "rgba(255,255,255,0.045)",
+          lineHeight: 0.8,
+        }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        aria-hidden
+      >
+        {item.bg}
+      </motion.span>
+
+      {/* Contenido */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        {/* Año grande */}
+        <motion.p
+          key={`year-${index}`}
+          initial={{ opacity: 0, x: enterX }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            top: "140px",
-            height: "1px",
-            background: "rgba(201,168,76,0.35)",
-            transformOrigin: "left",
+            fontFamily: "var(--font-italiana)",
+            fontSize: "clamp(5rem, 13vw, 12rem)",
+            color: "#ffffff",
+            lineHeight: 1,
           }}
-        />
+        >
+          {item.year}
+        </motion.p>
 
-        {/* Milestones */}
-        {TIMELINE.map((item, i) => {
-          const isLast = i === TIMELINE.length - 1;
-          return (
-            <div
-              key={item.year}
-              className="tl-milestone relative flex-shrink-0 flex flex-col items-start"
-              style={{ width: "320px", paddingLeft: "40px", paddingRight: "40px" }}
-            >
-              {/* Número de fondo grande */}
-              <span
-                className="absolute pointer-events-none select-none"
-                style={{
-                  fontFamily: "var(--font-italiana)",
-                  fontSize: "clamp(160px, 18vw, 240px)",
-                  color: "rgba(255,255,255,0.04)",
-                  lineHeight: 0.85,
-                  top: "-10px",
-                  right: "0px",
-                  zIndex: 0,
-                }}
-                aria-hidden
-              >
-                {item.bg}
-              </span>
+        {/* Línea con marcadores */}
+        <div className="relative w-full my-10 md:my-14" style={{ height: "40px" }}>
+          <div
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px"
+            style={{ background: "rgba(255,255,255,0.15)" }}
+          />
+          {/* Anillo marcador (izquierda) */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 left-0 rounded-full flex items-center justify-center"
+            style={{
+              width: "40px",
+              height: "40px",
+              border: "1px solid rgba(255,255,255,0.45)",
+              background: "#0a0a0a",
+            }}
+          >
+            <div className="rounded-full" style={{ width: "11px", height: "11px", background: "#ffffff" }} />
+          </div>
+          {/* Punto (derecha) */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 rounded-full"
+            style={{ right: "22%", width: "10px", height: "10px", background: "rgba(255,255,255,0.6)" }}
+          />
+        </div>
 
-              {/* Año */}
-              <p
-                className="relative z-10"
-                style={{
-                  fontFamily: "var(--font-italiana)",
-                  fontSize: "clamp(32px, 4vw, 48px)",
-                  color: "#c9a84c",
-                  lineHeight: 1.1,
-                  marginBottom: "20px",
-                }}
-              >
-                {item.year}
-              </p>
+        {/* Título + descripción */}
+        <motion.div
+          key={`txt-${index}`}
+          initial={{ opacity: 0, x: enterX }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h3
+            style={{
+              fontFamily: "var(--font-italiana)",
+              fontSize: "clamp(1.9rem, 4.5vw, 3.4rem)",
+              color: "#ffffff",
+              lineHeight: 1.15,
+              marginBottom: "24px",
+            }}
+          >
+            {item.title}
+          </h3>
+          <p
+            style={{
+              fontFamily: "var(--font-raleway)",
+              fontWeight: 300,
+              fontSize: "clamp(15px, 1.6vw, 18px)",
+              color: "#aaaaaa",
+              lineHeight: 1.9,
+              maxWidth: "640px",
+            }}
+          >
+            {item.text}
+          </p>
+        </motion.div>
+      </div>
 
-              {/* Dot en la línea */}
-              <div className="relative z-10 mb-5" style={{ height: "24px" }}>
-                <div
-                  className="absolute left-0"
-                  style={{
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    width: "14px",
-                    height: "14px",
-                    borderRadius: "50%",
-                    border: "2px solid #c9a84c",
-                    background: isLast ? "#c9a84c" : "transparent",
-                  }}
-                >
-                  {/* Inner dot */}
-                  <div
-                    className="absolute"
-                    style={{
-                      top: "50%",
-                      left: "50%",
-                      transform: "translate(-50%, -50%)",
-                      width: "4px",
-                      height: "4px",
-                      borderRadius: "50%",
-                      background: "#ffffff",
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Título */}
-              <p
-                className="relative z-10"
-                style={{
-                  fontFamily: "var(--font-italiana)",
-                  fontSize: "18px",
-                  color: "#ffffff",
-                  lineHeight: 1.4,
-                  marginBottom: "10px",
-                }}
-              >
-                {item.title}
-              </p>
-
-              {/* Descripción */}
-              <p
-                className="relative z-10"
-                style={{
-                  fontFamily: "var(--font-raleway)",
-                  fontWeight: 300,
-                  fontSize: "13px",
-                  color: "#888888",
-                  lineHeight: 1.7,
-                  maxWidth: "260px",
-                }}
-              >
-                {item.text}
-              </p>
-            </div>
-          );
-        })}
+      {/* Controles de navegación (abajo-derecha) */}
+      <div className="absolute bottom-16 right-6 md:right-16 lg:right-24 z-20 flex items-center gap-8">
+        <span
+          style={{
+            fontFamily: "var(--font-raleway)",
+            fontWeight: 300,
+            fontSize: "13px",
+            letterSpacing: "2px",
+            color: "rgba(255,255,255,0.4)",
+          }}
+        >
+          {String(index + 1).padStart(2, "0")} / {String(TIMELINE.length).padStart(2, "0")}
+        </span>
+        <div className="flex items-center gap-5">
+          <button
+            onClick={() => go(-1)}
+            aria-label="Hito anterior"
+            className="text-white/50 hover:text-[#c9a84c] transition-colors duration-200 cursor-pointer"
+          >
+            <ArrowLeft size={30} strokeWidth={1.2} />
+          </button>
+          <button
+            onClick={() => go(1)}
+            aria-label="Hito siguiente"
+            className="text-white/50 hover:text-[#c9a84c] transition-colors duration-200 cursor-pointer"
+          >
+            <ArrowRight size={30} strokeWidth={1.2} />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -482,27 +409,27 @@ export default function Conozcanos() {
         {/* Título con efecto morph */}
         <MorphText
           text={"El arte de construir\nespacios que trascienden"}
-          className="mb-6"
+          className="mb-10"
         />
-        {/* Aplicar estilos vía CSS al contenedor MorphText — se hereda */}
+        {/* Estilos del título morph */}
         <style jsx global>{`
           .cursor-default span {
             font-family: var(--font-italiana);
-            font-size: clamp(2.8rem, 7vw, 6.5rem);
+            font-size: clamp(3rem, 8.3vw, 7rem);
             color: #ffffff;
-            line-height: 1.1;
+            line-height: 1.08;
             letter-spacing: 0.02em;
           }
         `}</style>
 
-        {/* Subtítulo sutil */}
+        {/* Subtítulo */}
         <ScrollReveal direction="up" delay={0.3}>
           <p
             style={{
               fontFamily: "var(--font-poiret)",
-              fontSize: "16px",
-              color: "#888888",
-              letterSpacing: "2px",
+              fontSize: "clamp(16px, 2.2vw, 22px)",
+              color: "#999999",
+              letterSpacing: "3px",
               textTransform: "uppercase",
             }}
           >
@@ -511,18 +438,25 @@ export default function Conozcanos() {
         </ScrollReveal>
       </section>
 
-      {/* ═══ 2. FILOSOFÍA (2 columnas) ═════════════════ */}
-      <section className="px-6 md:px-16 lg:px-24 py-20 md:py-28 max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
-          {/* Columna izquierda — Texto */}
-          <div>
+      {/* ═══ 2. FILOSOFÍA (imagen izq · texto der) ═════ */}
+      <section className="min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-20 md:py-24 max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-stretch w-full">
+          {/* Columna izquierda — slider de imágenes */}
+          <ScrollReveal direction="left" className="w-full">
+            <div className="w-full h-full min-h-[440px] md:min-h-[620px]">
+              <PhilosophySlider />
+            </div>
+          </ScrollReveal>
+
+          {/* Columna derecha — texto */}
+          <div className="flex flex-col justify-center">
             <ScrollReveal direction="up">
               <p
                 style={{
                   fontFamily: "var(--font-poiret)",
                   fontSize: "12px",
                   color: "#c9a84c",
-                  letterSpacing: "3px",
+                  letterSpacing: "4px",
                   textTransform: "uppercase",
                   marginBottom: "20px",
                 }}
@@ -535,14 +469,25 @@ export default function Conozcanos() {
               <h2
                 style={{
                   fontFamily: "var(--font-italiana)",
-                  fontSize: "28px",
+                  fontSize: "clamp(2.5rem, 5vw, 4.2rem)",
                   color: "#ffffff",
-                  lineHeight: 1.3,
-                  marginBottom: "24px",
+                  lineHeight: 1.1,
                 }}
               >
                 Del concepto a la realidad: construcción con propósito
               </h2>
+            </ScrollReveal>
+
+            {/* Separador dorado */}
+            <ScrollReveal direction="up" delay={0.15}>
+              <div
+                style={{
+                  width: "60px",
+                  height: "1px",
+                  background: "#c9a84c",
+                  margin: "24px 0",
+                }}
+              />
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.2}>
@@ -550,16 +495,15 @@ export default function Conozcanos() {
                 style={{
                   fontFamily: "var(--font-raleway)",
                   fontWeight: 300,
-                  fontSize: "15px",
+                  fontSize: "clamp(16px, 1.5vw, 18px)",
                   color: "#aaaaaa",
-                  lineHeight: 1.8,
+                  lineHeight: 1.9,
                 }}
               >
                 Especializados en el diseño, construcción y venta de viviendas
                 exclusivas, cuidamos cada detalle con precisión técnica y un
                 enfoque integral. Desde la primera consulta hasta la entrega de
-                llaves, cada proyecto refleja nuestra pasión por la excelencia y
-                nuestro compromiso con quienes confían en nosotros.
+                llaves, cada proyecto refleja nuestra pasión por la excelencia.
               </p>
             </ScrollReveal>
 
@@ -568,9 +512,9 @@ export default function Conozcanos() {
                 style={{
                   fontFamily: "var(--font-italiana)",
                   fontStyle: "italic",
-                  fontSize: "20px",
+                  fontSize: "clamp(22px, 2.4vw, 28px)",
                   color: "#c9a84c",
-                  marginTop: "24px",
+                  marginTop: "32px",
                   lineHeight: 1.5,
                 }}
               >
@@ -578,233 +522,42 @@ export default function Conozcanos() {
               </p>
             </ScrollReveal>
           </div>
-
-          {/* Columna derecha — Imagen con slide-in desde la derecha */}
-          <SlideInImage
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
-            alt="Equipo de profesionales en sitio de construcción"
-          />
         </div>
       </section>
 
-      {/* ═══ 3. CIFRA 8+ — 3 columnas ═════════════════ */}
-      <section className="py-28 md:py-36 px-6 md:px-16 lg:px-24 max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-12 items-center">
-          {/* Texto izquierdo */}
-          <ScrollReveal direction="left" className="flex items-center justify-end">
-            <p
-              style={{
-                fontFamily: "var(--font-raleway)",
-                fontWeight: 300,
-                fontSize: "15px",
-                color: "#888888",
-                lineHeight: 1.8,
-                maxWidth: "340px",
-                textAlign: "right",
-              }}
-            >
-              En más de 8 años, hemos redefinido el concepto de hogar en
-              Antioquia, creando espacios que combinan diseño y solidez
-              estructural.
-            </p>
-          </ScrollReveal>
-
-          {/* Número central gigante */}
-          <ScrollReveal direction="up" className="flex flex-col items-center">
-            <p
-              style={{
-                fontFamily: "var(--font-italiana)",
-                fontSize: "clamp(8rem, 22vw, 18rem)",
-                color: "#c9a84c",
-                lineHeight: 0.85,
-              }}
-            >
-              <AnimatedCounter target={8} />
-            </p>
-            <p
-              style={{
-                fontFamily: "var(--font-poiret)",
-                fontSize: "11px",
-                letterSpacing: "4px",
-                color: "rgba(255,255,255,0.4)",
-                textTransform: "uppercase",
-                marginTop: "12px",
-              }}
-            >
-              Años de pasión por construir
-            </p>
-          </ScrollReveal>
-
-          {/* Texto derecho */}
-          <ScrollReveal direction="right" className="flex items-center">
-            <p
-              style={{
-                fontFamily: "var(--font-raleway)",
-                fontWeight: 300,
-                fontSize: "15px",
-                color: "#888888",
-                lineHeight: 1.8,
-                maxWidth: "340px",
-                textAlign: "left",
-              }}
-            >
-              Gracias a la calidad, innovación y dedicación total a nuestros
-              clientes, seguimos construyendo un legado en cada proyecto.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ 4. TIMELINE HORIZONTAL ═══════════════════ */}
-      <section className="py-20 md:py-28">
-        <HorizontalTimeline />
-      </section>
-
-      {/* ═══ 5. EQUIPO ════════════════════════════════ */}
-      <section className="py-24 md:py-32 px-6 md:px-16 lg:px-24 max-w-[1440px] mx-auto">
-        <ScrollReveal direction="up" className="text-center mb-8">
-          <h2
-            style={{
-              fontFamily: "var(--font-italiana)",
-              fontSize: "28px",
-              color: "#ffffff",
-              lineHeight: 1.3,
-            }}
-          >
-            Artesanos locales, maestría antioqueña
-          </h2>
-        </ScrollReveal>
-
-        <ScrollReveal direction="up" delay={0.1} className="text-center mb-16 flex justify-center">
+      {/* ═══ 3. CIFRA 8+ — full-screen ════════════════ */}
+      <section className="min-h-screen flex flex-col items-center justify-center px-6">
+        <ScrollReveal direction="up" className="flex flex-col items-center w-full">
           <p
             style={{
-              fontFamily: "var(--font-raleway)",
-              fontWeight: 300,
-              fontSize: "15px",
-              color: "#aaaaaa",
-              maxWidth: "700px",
-              lineHeight: 1.7,
+              fontFamily: "var(--font-italiana)",
+              fontSize: "clamp(10rem, 38vw, 32rem)",
+              color: "#c9a84c",
+              lineHeight: 0.8,
             }}
           >
-            Somos un equipo de arquitectos, ingenieros civiles, diseñadores y
-            maestros de obra respaldados por los mejores profesionales de
-            Antioquia. Unimos creatividad y rigor técnico para garantizar en cada
-            proyecto un servicio completo y de altísima calidad.
+            <AnimatedCounter target={8} />+
           </p>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {TEAM_IMAGES.map((img, i) => (
-            <TeamImage
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              delay={i * 0.15}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ═══ 6. FOOTER — igual que Home ═══════════════ */}
-      <div className="relative h-px w-full">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#c9a84c]/30 to-transparent" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)",
-            backdropFilter: "blur(2px)",
-          }}
-        />
-      </div>
-      <footer className="relative bg-[#0a0a0a] pt-20 md:pt-28 pb-12 md:pb-16 overflow-hidden">
-        {/* Info de contacto */}
-        <ScrollReveal
-          direction="up"
-          className="flex flex-wrap justify-center gap-x-10 gap-y-3 mb-20 px-6"
-        >
-          {[
-            "Copacabana, Antioquia",
-            "+57 301 347 2179",
-            "info@torrefuerte.com",
-            "Instagram",
-            "Facebook",
-          ].map((item) => (
-            <span
-              key={item}
-              className="text-[10px] tracking-[0.18em] uppercase"
-              style={{
-                fontFamily: "var(--font-raleway)",
-                fontWeight: 300,
-                color: "rgba(255,255,255,0.3)",
-              }}
-            >
-              {item}
-            </span>
-          ))}
-        </ScrollReveal>
-
-        {/* TORRE FUERTE gigante */}
-        <div className="px-2 md:px-6 overflow-hidden">
-          <GiantReveal
-            text="Torre Fuerte"
-            className="text-center leading-none mb-6 whitespace-nowrap"
-            style={{
-              fontFamily: "var(--font-italiana)",
-              fontSize: "clamp(3rem, 14vw, 15rem)",
-              background: "linear-gradient(135deg, #c9a84c 0%, #e9c176 50%, #a07830 100%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              color: "transparent",
-              letterSpacing: "0.02em",
-            }}
-          />
-        </div>
-
-        <ScrollReveal direction="up" delay={0.2} className="px-6">
           <p
-            className="text-center mb-14 tracking-[0.22em] uppercase"
             style={{
               fontFamily: "var(--font-poiret)",
-              fontSize: "clamp(0.85rem, 2vw, 1.2rem)",
-              color: "rgba(201,168,76,0.55)",
+              fontSize: "clamp(13px, 1.8vw, 18px)",
+              letterSpacing: "6px",
+              color: "#c9a84c",
+              textTransform: "uppercase",
+              marginTop: "32px",
             }}
           >
-            Edificando sueños con firmeza
+            Años de pasión por construir
           </p>
         </ScrollReveal>
+      </section>
 
-        {/* Botón Contacto */}
-        <ScrollReveal direction="up" delay={0.3} className="flex justify-center mb-16">
-          <Link
-            href="/contacto"
-            className="group relative px-12 py-5 border border-[#c9a84c]/50 hover:border-[#c9a84c] transition-all duration-300 overflow-hidden"
-            style={{ fontFamily: "var(--font-raleway)" }}
-          >
-            <span
-              className="absolute inset-0 bg-[#c9a84c] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
-              aria-hidden
-            />
-            <TextScramble
-              text="CONTACTO"
-              className="relative z-10 tracking-[0.28em] text-[12px] text-[#c9a84c] group-hover:text-[#0a0a0a] transition-colors duration-200"
-            />
-          </Link>
-        </ScrollReveal>
+      {/* ═══ 4. TIMELINE — slider a pantalla completa ═══ */}
+      <TimelineSlider />
 
-        {/* Copyright */}
-        <p
-          className="text-center text-[10px] tracking-widest"
-          style={{
-            fontFamily: "var(--font-raleway)",
-            fontWeight: 300,
-            color: "rgba(255,255,255,0.18)",
-          }}
-        >
-          © {new Date().getFullYear()} Constructora Torrefuerte — Todos los derechos reservados
-        </p>
-      </footer>
+      {/* ═══ 5. FOOTER (igual que el Home) ════════════ */}
+      <BigFooter />
     </main>
   );
 }
