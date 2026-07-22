@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
-import { motion, useInView } from "framer-motion";
-import gsap from "gsap";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import BigFooter from "@/components/BigFooter";
 
@@ -47,6 +46,11 @@ const TIMELINE = [
   },
 ];
 
+/* Imagen de fondo del hero: persona trabajando en un proyecto de arquitectura
+   con lápiz (placeholder de Unsplash — reemplazar por foto real). */
+const HERO_IMG =
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2400&q=80";
+
 /* Imágenes del slider de la sección Filosofía */
 const PHILOSOPHY_IMAGES = [
   "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
@@ -56,134 +60,124 @@ const PHILOSOPHY_IMAGES = [
   "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?w=800&q=80",
 ];
 
-/* ═══ MORPH TEXT — efecto repulsión de letras al cursor ═══ */
-function MorphText({ text, className = "" }: { text: string; className?: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const charsRef = useRef<HTMLSpanElement[]>([]);
-  const positionsRef = useRef<{ x: number; y: number }[]>([]);
-  const rafRef = useRef<number>(0);
-
-  /* Recalcular posiciones de caracteres */
-  const updatePositions = useCallback(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const rect = container.getBoundingClientRect();
-    positionsRef.current = charsRef.current.map((el) => {
-      if (!el) return { x: 0, y: 0 };
-      const r = el.getBoundingClientRect();
-      return {
-        x: r.left + r.width / 2 - rect.left,
-        y: r.top + r.height / 2 - rect.top,
-      };
-    });
-  }, []);
-
-  useEffect(() => {
-    updatePositions();
-    window.addEventListener("resize", updatePositions);
-    return () => window.removeEventListener("resize", updatePositions);
-  }, [updatePositions]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        const rect = container.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        const radius = 140;
-
-        charsRef.current.forEach((el, i) => {
-          if (!el) return;
-          const pos = positionsRef.current[i];
-          if (!pos) return;
-
-          const dx = pos.x - mx;
-          const dy = pos.y - my;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < radius) {
-            const force = (1 - dist / radius) * 24;
-            const angle = Math.atan2(dy, dx);
-            gsap.to(el, {
-              x: Math.cos(angle) * force,
-              y: Math.sin(angle) * force,
-              duration: 0.3,
-              ease: "power2.out",
-              overwrite: true,
-            });
-          } else {
-            gsap.to(el, {
-              x: 0,
-              y: 0,
-              duration: 0.5,
-              ease: "elastic.out(1, 0.4)",
-              overwrite: true,
-            });
-          }
-        });
-      });
-    };
-
-    const handleMouseLeave = () => {
-      charsRef.current.forEach((el) => {
-        if (!el) return;
-        gsap.to(el, {
-          x: 0,
-          y: 0,
-          duration: 0.8,
-          ease: "elastic.out(1, 0.3)",
-          overwrite: true,
-        });
-      });
-    };
-
-    container.addEventListener("mousemove", handleMouseMove);
-    container.addEventListener("mouseleave", handleMouseLeave);
-    return () => {
-      container.removeEventListener("mousemove", handleMouseMove);
-      container.removeEventListener("mouseleave", handleMouseLeave);
-      cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  /* Dividir texto en líneas, luego en caracteres */
-  const lines = text.split("\n");
-  let globalIdx = 0;
+/* ═══ HERO FLUID — imagen de fondo + panel de vidrio + transición de scroll ═══ */
+function HeroFluid() {
+  const { scrollY } = useScroll();
+  const bgScale = useTransform(scrollY, [0, 900], [1, 1.14]);
+  const bgY = useTransform(scrollY, [0, 900], ["0%", "6%"]);
+  const contentOpacity = useTransform(scrollY, [0, 460], [1, 0]);
+  const contentY = useTransform(scrollY, [0, 460], [0, -60]);
+  const contentBlur = useTransform(scrollY, [0, 460], ["blur(0px)", "blur(6px)"]);
+  const cueOpacity = useTransform(scrollY, [0, 200], [1, 0]);
 
   return (
-    <div ref={containerRef} className={`cursor-default select-none ${className}`}>
-      {lines.map((line, li) => (
-        <div key={li} className="flex flex-wrap justify-center">
-          {/* Cada palabra es un bloque que NO se parte a la mitad */}
-          {line.split(" ").map((word, wi) => (
-            <span
-              key={`${li}-${wi}`}
-              className="inline-flex whitespace-nowrap"
-              style={{ marginRight: "0.28em" }}
-            >
-              {word.split("").map((char, ci) => {
-                const idx = globalIdx++;
-                return (
-                  <span
-                    key={`${li}-${wi}-${ci}`}
-                    ref={(el) => {
-                      if (el) charsRef.current[idx] = el;
-                    }}
-                    className="inline-block will-change-transform"
-                  >
-                    {char}
-                  </span>
-                );
-              })}
-            </span>
-          ))}
+    <section className="sticky top-0 h-screen w-full overflow-hidden">
+      {/* Imagen de fondo con parallax + zoom */}
+      <motion.div className="absolute inset-0" style={{ scale: bgScale, y: bgY }}>
+        <img
+          src={HERO_IMG}
+          alt="Arquitectura contemporánea"
+          className="w-full h-full object-cover"
+          draggable={false}
+        />
+      </motion.div>
+
+      {/* Velo oscuro para legibilidad */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.32) 45%, rgba(10,10,10,0.88) 100%)",
+        }}
+      />
+
+      {/* Contenido — panel de vidrio centrado */}
+      <motion.div
+        className="relative z-10 h-full flex items-center justify-center px-6"
+        style={{ opacity: contentOpacity, y: contentY, filter: contentBlur }}
+      >
+        <div
+          className="text-center"
+          style={{
+            maxWidth: "680px",
+            padding: "clamp(40px, 6vw, 68px) clamp(28px, 6vw, 72px)",
+            background: "rgba(255,255,255,0.055)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            border: "1px solid rgba(255,255,255,0.14)",
+            boxShadow: "0 20px 80px rgba(0,0,0,0.45)",
+          }}
+        >
+          <p
+            style={{
+              fontFamily: "var(--font-poiret)",
+              fontSize: "12px",
+              letterSpacing: "5px",
+              color: "#e9c176",
+              textTransform: "uppercase",
+              marginBottom: "22px",
+            }}
+          >
+            Conózcanos
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-italiana)",
+              fontSize: "clamp(1.9rem, 4vw, 3.4rem)",
+              color: "#ffffff",
+              lineHeight: 1.18,
+              letterSpacing: "0.01em",
+            }}
+          >
+            El arte de construir espacios que trascienden
+          </h1>
+          <div
+            style={{
+              width: "56px",
+              height: "1px",
+              background: "#c9a84c",
+              margin: "26px auto",
+            }}
+          />
+          <p
+            style={{
+              fontFamily: "var(--font-poiret)",
+              fontSize: "clamp(13px, 1.6vw, 16px)",
+              letterSpacing: "3px",
+              color: "rgba(245,240,232,0.75)",
+              textTransform: "uppercase",
+            }}
+          >
+            Diseñamos hogares, entregamos sueños
+          </p>
         </div>
-      ))}
-    </div>
+      </motion.div>
+
+      {/* Indicador de scroll */}
+      <motion.div
+        className="absolute bottom-9 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        style={{ opacity: cueOpacity }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-raleway)",
+            fontWeight: 300,
+            fontSize: "10px",
+            letterSpacing: "3px",
+            color: "rgba(255,255,255,0.55)",
+            textTransform: "uppercase",
+          }}
+        >
+          Scroll
+        </span>
+        <motion.div
+          animate={{ y: [0, 7, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown size={20} color="rgba(233,193,118,0.8)" strokeWidth={1.4} />
+        </motion.div>
+      </motion.div>
+    </section>
   );
 }
 
@@ -404,160 +398,132 @@ function TimelineSlider() {
 export default function Conozcanos() {
   return (
     <main style={{ background: "#0a0a0a" }}>
-      {/* ═══ 1. HERO — Full-screen con texto morph ═════ */}
-      <section className="relative flex flex-col items-center justify-center text-center px-6 min-h-screen">
-        {/* Título con efecto morph */}
-        <MorphText
-          text={"El arte de construir\nespacios que trascienden"}
-          className="mb-10"
-        />
-        {/* Estilos del título morph */}
-        <style jsx global>{`
-          .cursor-default span {
-            font-family: var(--font-italiana);
-            font-size: clamp(3rem, 8.3vw, 7rem);
-            color: #ffffff;
-            line-height: 1.08;
-            letter-spacing: 0.02em;
-          }
-        `}</style>
+      {/* ═══ 1. HERO — imagen de fondo + panel de vidrio (sticky) ═══ */}
+      <HeroFluid />
 
-        {/* Subtítulo */}
-        <ScrollReveal direction="up" delay={0.3}>
-          <p
-            style={{
-              fontFamily: "var(--font-poiret)",
-              fontSize: "clamp(16px, 2.2vw, 22px)",
-              color: "#999999",
-              letterSpacing: "3px",
-              textTransform: "uppercase",
-            }}
-          >
-            Diseñamos hogares, entregamos sueños
-          </p>
-        </ScrollReveal>
-      </section>
+      {/* El resto del contenido sube por encima del hero al hacer scroll */}
+      <div className="relative z-10 bg-[#0a0a0a]">
+        {/* ═══ 2. FILOSOFÍA (imagen izq · texto der) ═════ */}
+        <section className="min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-20 md:py-24 max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-stretch w-full">
+            {/* Columna izquierda — slider de imágenes */}
+            <ScrollReveal direction="left" className="w-full">
+              <div className="w-full h-full min-h-[440px] md:min-h-[620px]">
+                <PhilosophySlider />
+              </div>
+            </ScrollReveal>
 
-      {/* ═══ 2. FILOSOFÍA (imagen izq · texto der) ═════ */}
-      <section className="min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-20 md:py-24 max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-stretch w-full">
-          {/* Columna izquierda — slider de imágenes */}
-          <ScrollReveal direction="left" className="w-full">
-            <div className="w-full h-full min-h-[440px] md:min-h-[620px]">
-              <PhilosophySlider />
+            {/* Columna derecha — texto */}
+            <div className="flex flex-col justify-center">
+              <ScrollReveal direction="up">
+                <p
+                  style={{
+                    fontFamily: "var(--font-poiret)",
+                    fontSize: "12px",
+                    color: "#c9a84c",
+                    letterSpacing: "4px",
+                    textTransform: "uppercase",
+                    marginBottom: "20px",
+                  }}
+                >
+                  Nuestra filosofía
+                </p>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={0.1}>
+                <h2
+                  style={{
+                    fontFamily: "var(--font-italiana)",
+                    fontSize: "clamp(2.5rem, 5vw, 4.2rem)",
+                    color: "#ffffff",
+                    lineHeight: 1.1,
+                  }}
+                >
+                  Del concepto a la realidad: construcción con propósito
+                </h2>
+              </ScrollReveal>
+
+              {/* Separador dorado */}
+              <ScrollReveal direction="up" delay={0.15}>
+                <div
+                  style={{
+                    width: "60px",
+                    height: "1px",
+                    background: "#c9a84c",
+                    margin: "24px 0",
+                  }}
+                />
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={0.2}>
+                <p
+                  style={{
+                    fontFamily: "var(--font-raleway)",
+                    fontWeight: 300,
+                    fontSize: "clamp(16px, 1.5vw, 18px)",
+                    color: "#aaaaaa",
+                    lineHeight: 1.9,
+                  }}
+                >
+                  Especializados en el diseño, construcción y venta de viviendas
+                  exclusivas, cuidamos cada detalle con precisión técnica y un
+                  enfoque integral. Desde la primera consulta hasta la entrega de
+                  llaves, cada proyecto refleja nuestra pasión por la excelencia.
+                </p>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={0.3}>
+                <p
+                  style={{
+                    fontFamily: "var(--font-italiana)",
+                    fontStyle: "italic",
+                    fontSize: "clamp(22px, 2.4vw, 28px)",
+                    color: "#c9a84c",
+                    marginTop: "32px",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  &ldquo;Intuición creativa para objetivos claros&rdquo;
+                </p>
+              </ScrollReveal>
             </div>
-          </ScrollReveal>
-
-          {/* Columna derecha — texto */}
-          <div className="flex flex-col justify-center">
-            <ScrollReveal direction="up">
-              <p
-                style={{
-                  fontFamily: "var(--font-poiret)",
-                  fontSize: "12px",
-                  color: "#c9a84c",
-                  letterSpacing: "4px",
-                  textTransform: "uppercase",
-                  marginBottom: "20px",
-                }}
-              >
-                Nuestra filosofía
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={0.1}>
-              <h2
-                style={{
-                  fontFamily: "var(--font-italiana)",
-                  fontSize: "clamp(2.5rem, 5vw, 4.2rem)",
-                  color: "#ffffff",
-                  lineHeight: 1.1,
-                }}
-              >
-                Del concepto a la realidad: construcción con propósito
-              </h2>
-            </ScrollReveal>
-
-            {/* Separador dorado */}
-            <ScrollReveal direction="up" delay={0.15}>
-              <div
-                style={{
-                  width: "60px",
-                  height: "1px",
-                  background: "#c9a84c",
-                  margin: "24px 0",
-                }}
-              />
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={0.2}>
-              <p
-                style={{
-                  fontFamily: "var(--font-raleway)",
-                  fontWeight: 300,
-                  fontSize: "clamp(16px, 1.5vw, 18px)",
-                  color: "#aaaaaa",
-                  lineHeight: 1.9,
-                }}
-              >
-                Especializados en el diseño, construcción y venta de viviendas
-                exclusivas, cuidamos cada detalle con precisión técnica y un
-                enfoque integral. Desde la primera consulta hasta la entrega de
-                llaves, cada proyecto refleja nuestra pasión por la excelencia.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={0.3}>
-              <p
-                style={{
-                  fontFamily: "var(--font-italiana)",
-                  fontStyle: "italic",
-                  fontSize: "clamp(22px, 2.4vw, 28px)",
-                  color: "#c9a84c",
-                  marginTop: "32px",
-                  lineHeight: 1.5,
-                }}
-              >
-                &ldquo;Intuición creativa para objetivos claros&rdquo;
-              </p>
-            </ScrollReveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ═══ 3. CIFRA 8+ — full-screen ════════════════ */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6">
-        <ScrollReveal direction="up" className="flex flex-col items-center w-full">
-          <p
-            style={{
-              fontFamily: "var(--font-italiana)",
-              fontSize: "clamp(10rem, 38vw, 32rem)",
-              color: "#c9a84c",
-              lineHeight: 0.8,
-            }}
-          >
-            <AnimatedCounter target={8} />+
-          </p>
-          <p
-            style={{
-              fontFamily: "var(--font-poiret)",
-              fontSize: "clamp(13px, 1.8vw, 18px)",
-              letterSpacing: "6px",
-              color: "#c9a84c",
-              textTransform: "uppercase",
-              marginTop: "32px",
-            }}
-          >
-            Años de pasión por construir
-          </p>
-        </ScrollReveal>
-      </section>
+        {/* ═══ 3. CIFRA 8+ — full-screen ════════════════ */}
+        <section className="min-h-screen flex flex-col items-center justify-center px-6">
+          <ScrollReveal direction="up" className="flex flex-col items-center w-full">
+            <p
+              style={{
+                fontFamily: "var(--font-italiana)",
+                fontSize: "clamp(10rem, 38vw, 32rem)",
+                color: "#c9a84c",
+                lineHeight: 0.8,
+              }}
+            >
+              <AnimatedCounter target={8} />+
+            </p>
+            <p
+              style={{
+                fontFamily: "var(--font-poiret)",
+                fontSize: "clamp(13px, 1.8vw, 18px)",
+                letterSpacing: "6px",
+                color: "#c9a84c",
+                textTransform: "uppercase",
+                marginTop: "32px",
+              }}
+            >
+              Años de pasión por construir
+            </p>
+          </ScrollReveal>
+        </section>
 
-      {/* ═══ 4. TIMELINE — slider a pantalla completa ═══ */}
-      <TimelineSlider />
+        {/* ═══ 4. TIMELINE — slider a pantalla completa ═══ */}
+        <TimelineSlider />
 
-      {/* ═══ 5. FOOTER (igual que el Home) ════════════ */}
-      <BigFooter />
+        {/* ═══ 5. FOOTER (igual que el Home) ════════════ */}
+        <BigFooter />
+      </div>
     </main>
   );
 }
