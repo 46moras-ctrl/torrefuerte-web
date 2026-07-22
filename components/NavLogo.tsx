@@ -47,8 +47,8 @@ export default function NavLogo() {
   const router = useRouter();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // La única pantalla clara es /proyectos (las galerías siguen oscuras)
-  const isLight = pathname === "/proyectos";
+  // Todas las pantallas usan el navbar oscuro (glass sobre fondo oscuro)
+  const isLight = false;
   const GLASS = isLight ? GLASS_LIGHT : GLASS_DARK;
 
   const handleEnter = useCallback(() => {
@@ -106,7 +106,7 @@ export default function NavLogo() {
   );
 
   return (
-    <div className="fixed left-1/2 -translate-x-1/2 top-[70px] md:top-[80px] z-[9990]">
+    <div className="fixed left-1/2 -translate-x-1/2 top-[22px] md:top-[28px] z-[9990]">
       {/* ─── Desktop: UNA sola barra glass continua que incluye el logo ─── */}
       <div
         className="hidden md:block"

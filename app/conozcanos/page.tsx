@@ -168,7 +168,7 @@ function HeroFluid() {
             textTransform: "uppercase",
           }}
         >
-          Scroll
+          Desliza
         </span>
         <motion.div
           animate={{ y: [0, 7, 0] }}

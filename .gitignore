@@ -42,3 +42,6 @@ next-env.d.ts
 
 # claude code local settings
 .claude/settings.local.json
+
+# videos fuente sueltos en la raíz (el asset vive en /public)
+/*.mp4

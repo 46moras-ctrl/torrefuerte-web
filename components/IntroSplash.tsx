@@ -9,25 +9,33 @@ interface Props {
 
 type Phase = "building" | "fading" | "text";
 
-/* El edificio 3D original se ensambla por "pisos" (franjas horizontales) que
-   caen y se apilan; al asentarse se funde la imagen completa y continua encima
-   para que el resultado quede perfecto, sin marcas de los recortes. */
-const BANDS = 8;
-const ASSEMBLE_MS = 1250; // cuándo empieza a fundirse la imagen final (ms)
-const IMG_W = 497;
-const IMG_H = 696;
+const BUILD_MS = 2200; // construcción ~2.2s (video acelerado); intro total < 3s
 
 export default function IntroSplash({ onComplete }: Props) {
   const [phase, setPhase] = useState<Phase>("building");
+  const videoRef = useRef<HTMLVideoElement>(null);
   const done = useRef(false);
 
   useEffect(() => {
-    // 0–1.8s: el edificio se compone franja por franja · 1.8–2.8s: pausa · 2.8s: fade · 3.4s: textos
-    const t1 = setTimeout(() => setPhase("fading"), 2800);
-    const t2 = setTimeout(() => setPhase("text"), 3400);
+    const v = videoRef.current;
+    // Acelerar la reproducción para que la construcción dure ~3s
+    const apply = () => {
+      if (v && v.duration) {
+        v.playbackRate = Math.min(4, Math.max(1, v.duration / (BUILD_MS / 1000)));
+      }
+    };
+    if (v) {
+      if (v.readyState >= 1) apply();
+      v.addEventListener("loadedmetadata", apply);
+      v.play?.().catch(() => {});
+    }
+    // Pequeño hold al completarse, luego fade y textos
+    const t1 = setTimeout(() => setPhase("fading"), BUILD_MS + 150);
+    const t2 = setTimeout(() => setPhase("text"), BUILD_MS + 600);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      v?.removeEventListener("loadedmetadata", apply);
     };
   }, []);
 
@@ -40,88 +48,82 @@ export default function IntroSplash({ onComplete }: Props) {
   return (
     <motion.div
       key="intro"
-      className="fixed inset-0 z-[9999] bg-[#0a0a0a] cursor-pointer flex flex-col items-center justify-center select-none overflow-hidden"
+      className="fixed inset-0 z-[9999] bg-black cursor-pointer flex flex-col items-center justify-center select-none overflow-hidden"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.85, ease: "easeInOut" }}
       onClick={handleClick}
     >
-      {/* ─── Edificio 3D compuesto por franjas que caen y se apilan ─── */}
+      {/* ─── Video: construcción del edificio ─── */}
       <motion.div
-        className="relative flex-shrink-0"
-        style={{ width: "min(240px, 62vw)" }}
+        className="absolute inset-0 flex items-center justify-center bg-black"
         animate={{ opacity: phase === "building" ? 1 : 0 }}
         transition={{ duration: 0.6, ease: "easeInOut" }}
       >
-        {/* Resplandor dorado detrás */}
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{
-            width: "160%",
-            height: "150%",
-            background:
-              "radial-gradient(ellipse at center, rgba(201,168,76,0.16) 0%, transparent 65%)",
-            filter: "blur(14px)",
-          }}
-        />
+        {/* mix-blend-mode: screen sobre negro → el fondo oscuro del video desaparece
+            y solo queda lo brillante: el edificio dorado */}
+        <div className="relative" style={{ width: "min(760px, 82vw)" }}>
+          <video
+            ref={videoRef}
+            src="/inicio-web.mp4"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            className="object-contain w-full"
+            style={{
+              maxHeight: "68vh",
+              mixBlendMode: "screen",
+              // Aplasta los grises tenues del fondo sin apagar el dorado
+              filter: "brightness(1.1) contrast(1.16)",
+            }}
+          />
 
-        {/* Torre: franjas (pisos) que caen y se apilan + imagen final continua */}
-        <div
-          className="relative"
-          style={{ width: "100%", aspectRatio: `${IMG_W} / ${IMG_H}` }}
-        >
-          {/* Franjas del ensamblaje (visibles solo mientras caen) */}
-          <div className="absolute inset-0 flex flex-col">
-            {Array.from({ length: BANDS }).map((_, i) => {
-              const fromBottom = BANDS - 1 - i; // 0 = piso más bajo → cae primero
-              const sign = i % 2 === 0 ? -1 : 1;
-              const startX = sign * (14 + ((i * 5) % 12));
-              const startRot = sign * (2 + (i % 2) * 2);
-              return (
-                <motion.div
-                  key={i}
-                  style={{
-                    flex: 1,
-                    backgroundImage: "url(/edificio-3d.png)",
-                    backgroundRepeat: "no-repeat",
-                    backgroundSize: `100% ${BANDS * 100}%`,
-                    backgroundPosition: `50% ${(i / (BANDS - 1)) * 100}%`,
-                    willChange: "transform",
-                  }}
-                  initial={{ y: -460, x: startX, rotate: startRot, opacity: 0 }}
-                  animate={{ y: 0, x: 0, rotate: 0, opacity: 1 }}
-                  transition={{
-                    delay: fromBottom * 0.12,
-                    duration: 0.55,
-                    ease: [0.34, 1.25, 0.5, 1],
-                  }}
-                />
-              );
-            })}
-          </div>
+          {/* Parche: oculta la estrella/destello que trae el video original (esquina inf-der) */}
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              left: "84%",
+              top: "72%",
+              width: "16%",
+              height: "26%",
+              background: "#000",
+            }}
+          />
 
-          {/* Imagen completa y continua: se funde encima al asentarse → sin costuras */}
-          <motion.img
-            src="/edificio-3d.png"
-            alt="Edificio Torre Fuerte"
-            className="absolute inset-0 w-full h-full object-cover"
-            draggable={false}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: ASSEMBLE_MS / 1000, duration: 0.6, ease: "easeInOut" }}
+          {/* Parche superior: cubre el halo gris del fondo del video (encima del techo) */}
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              left: 0,
+              top: 0,
+              width: "100%",
+              height: "14%",
+              background: "#000",
+            }}
+          />
+
+          {/* Fundido inferior: apaga el resplandor del piso antes del borde del video
+              (evita la línea dura entre el dorado y el negro de la página) */}
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: "26%",
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 55%, #000 88%)",
+            }}
           />
         </div>
 
-        {/* Reflejo tenue bajo el edificio */}
+        {/* Viñeteado suave: limpia cualquier resto tenue del fondo del video */}
         <div
-          className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
-            bottom: "-7%",
-            width: "70%",
-            height: "10%",
             background:
-              "radial-gradient(ellipse at center, rgba(201,168,76,0.16) 0%, transparent 70%)",
-            filter: "blur(6px)",
+              "radial-gradient(ellipse 64% 66% at 50% 50%, rgba(0,0,0,0) 54%, rgba(0,0,0,0.5) 74%, #000 92%)",
           }}
         />
       </motion.div>
