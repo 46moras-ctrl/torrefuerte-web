@@ -31,6 +31,13 @@ export default function IntroSplash({ onComplete }: Props) {
       }
     };
     if (v) {
+      // iOS/Safari: el autoplay requiere el ATRIBUTO muted + playsinline (React solo
+      // pone la propiedad). Los forzamos para que reproduzca en celular.
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute("muted", "");
+      v.setAttribute("playsinline", "");
+      v.setAttribute("webkit-playsinline", "");
       if (v.readyState >= 1) apply();
       v.addEventListener("loadedmetadata", apply);
       v.play?.().catch(() => {});

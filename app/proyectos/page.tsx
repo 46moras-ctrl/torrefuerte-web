@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -23,6 +23,41 @@ export default function ProyectosPage() {
     offset: ["start start", "end end"],
   });
   const x = useTransform(scrollYProgress, [0, 1], ["0vw", `-${N * 100}vw`]);
+
+  // En celular/tablet: el swipe HORIZONTAL también mueve los paneles
+  // (se mapea el arrastre horizontal a scroll vertical, que controla la animación).
+  useEffect(() => {
+    let startX = 0;
+    let startY = 0;
+    let startScroll = 0;
+    let horizontal = false;
+
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      startScroll = window.scrollY;
+      horizontal = false;
+    };
+    const onMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      const dx = startX - t.clientX; // arrastre a la izquierda → avanza
+      const dy = startY - t.clientY;
+      if (!horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+        horizontal = true;
+      }
+      if (horizontal) {
+        e.preventDefault(); // evita el scroll vertical mientras se arrastra en horizontal
+        window.scrollTo(0, startScroll + dx * 1.5);
+      }
+    };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: false });
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchmove", onMove);
+    };
+  }, []);
 
   return (
     <div ref={outerRef} style={{ height: `${(N + 1) * 100}vh` }}>

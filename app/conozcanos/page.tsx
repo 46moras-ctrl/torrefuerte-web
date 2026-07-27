@@ -478,7 +478,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 function FaqSection() {
   return (
-    <section className="px-6 md:px-16 lg:px-24 py-24 md:py-32">
+    <section className="px-6 md:px-16 lg:px-24 py-16 md:py-28">
       <div className="max-w-[900px] mx-auto">
         <p
           className="mb-4"
@@ -525,7 +525,7 @@ export default function Conozcanos() {
       {/* El resto del contenido sube por encima del hero al hacer scroll */}
       <div className="relative z-10 bg-[#0a0a0a]">
         {/* ═══ 2. FILOSOFÍA (imagen izq · texto der) ═════ */}
-        <section className="min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-20 md:py-24 max-w-[1440px] mx-auto">
+        <section className="md:min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-16 md:py-24 max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-stretch w-full">
             {/* Columna izquierda — slider de imágenes */}
             <ScrollReveal direction="left" className="w-full">
@@ -612,7 +612,7 @@ export default function Conozcanos() {
         </section>
 
         {/* ═══ 3. CIFRA 8+ — full-screen ════════════════ */}
-        <section className="min-h-screen flex flex-col items-center justify-center px-6">
+        <section className="min-h-[58vh] md:min-h-screen flex flex-col items-center justify-center px-6 py-16 md:py-0">
           <ScrollReveal direction="up" className="flex flex-col items-center w-full">
             <p
               style={{
