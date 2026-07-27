@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Quiénes Somos | Constructora Torre Fuerte",
+export const metadata: Metadata = pageMetadata({
+  title: "Quiénes somos",
   description:
-    "Más de 8 años construyendo viviendas exclusivas en Antioquia. Conoce nuestra historia, filosofía y el equipo detrás de cada proyecto.",
-};
+    "Más de 8 años construyendo vivienda en Antioquia. Conoce la historia, la filosofía y el equipo de Constructora Torre Fuerte, y resuelve tus dudas frecuentes.",
+  path: "/conozcanos",
+});
 
 export default function ConozcaNosLayout({
   children,

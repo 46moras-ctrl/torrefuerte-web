@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Italiana, Poiret_One, Raleway } from "next/font/google";
+import { SITE_URL, SITE_NAME, pageMetadata } from "@/lib/seo";
 import "./globals.css";
 import NavLogo from "@/components/NavLogo";
 import SiteFooter from "@/components/SiteFooter";
@@ -25,9 +26,20 @@ const raleway = Raleway({
   subsets: ["latin"],
 });
 
+const HOME_TITLE = "Constructora Torre Fuerte | Vivienda nueva en Antioquia";
+const HOME_DESCRIPTION =
+  "Constructora en Copacabana y Carmen de Viboral, Antioquia. Más de 8 años diseñando y construyendo apartamentos de calidad. Conoce nuestros proyectos.";
+
 export const metadata: Metadata = {
-  title: "Constructora Torre Fuerte",
-  description: "Edificando Sueños con Firmeza",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+    absoluteTitle: HOME_TITLE,
+  }),
+  // Las páginas hijas heredan la plantilla: "Proyectos | Constructora Torre Fuerte"
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
 };
 
 export default function RootLayout({

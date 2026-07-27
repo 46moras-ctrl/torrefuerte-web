@@ -38,11 +38,11 @@ export default function BigFooter() {
           ].map((item) => (
             <span
               key={item}
-              className="text-[10px] tracking-[0.18em] uppercase"
+              className="text-[11px] tracking-[0.18em] uppercase"
               style={{
                 fontFamily: "var(--font-raleway)",
                 fontWeight: 300,
-                color: "rgba(255,255,255,0.3)",
+                color: "#e9c176",
               }}
             >
               {item}
@@ -74,7 +74,7 @@ export default function BigFooter() {
             style={{
               fontFamily: "var(--font-poiret)",
               fontSize: "clamp(0.85rem, 2vw, 1.2rem)",
-              color: "rgba(201,168,76,0.55)",
+              color: "rgba(233,193,118,0.9)",
             }}
           >
             Edificando sueños con firmeza
@@ -102,11 +102,11 @@ export default function BigFooter() {
 
         {/* Copyright */}
         <p
-          className="text-center text-[10px] tracking-widest"
+          className="text-center text-[11px] tracking-widest"
           style={{
             fontFamily: "var(--font-raleway)",
             fontWeight: 300,
-            color: "rgba(255,255,255,0.18)",
+            color: "rgba(245,240,232,0.45)",
           }}
         >
           © {new Date().getFullYear()} Constructora Torrefuerte — Todos los derechos reservados

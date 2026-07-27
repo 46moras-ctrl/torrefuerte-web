@@ -56,12 +56,18 @@ export default function Home() {
     <>
       {/* ── Contenido del Home (la intro la gestiona IntroProvider) ── */}
       <main>
+        {/* H1 accesible para SEO (el hero es un slider visual sin encabezado) */}
+        <h1 className="sr-only">
+          Constructora Torre Fuerte — vivienda nueva y apartamentos en Copacabana
+          y Carmen de Viboral, Antioquia
+        </h1>
+
         {/* ═══ 1. HERO SLIDER ═══════════════════════════ */}
         <ImageSlider />
 
         {/* ═══ 2. ABOUT (Quiénes Somos) ═════════════════ */}
         <GlassDivider />
-        <section className="relative bg-[#0a0a0a] py-24 md:py-32 flex flex-col items-center overflow-hidden gap-12 md:gap-20">
+        <section className="relative bg-[#0a0a0a] py-14 md:py-20 flex flex-col items-center overflow-hidden gap-10 md:gap-14">
           {/* ARRIBA: párrafo descriptivo */}
           <ScrollReveal direction="up" className="w-full flex justify-center px-6">
             <p
@@ -117,11 +123,11 @@ export default function Home() {
 
         {/* ═══ 3. PROYECTOS ═════════════════════════════ */}
         <GlassDivider />
-        <section className="bg-[#0a0a0a] py-24 md:py-36 overflow-hidden">
+        <section className="bg-[#0a0a0a] py-14 md:py-20 overflow-hidden">
           <div className="px-6 md:px-16 lg:px-24 max-w-[1440px] mx-auto">
             <ScrollReveal direction="up">
               <h2
-                className="mb-20 md:mb-28"
+                className="mb-12 md:mb-16"
                 style={{
                   fontFamily: "var(--font-italiana)",
                   fontSize: "clamp(2.8rem, 7vw, 6rem)",
@@ -133,7 +139,7 @@ export default function Home() {
               </h2>
             </ScrollReveal>
 
-            <div className="flex flex-col gap-20 md:gap-32">
+            <div className="flex flex-col gap-14 md:gap-20">
               {PROJECTS.map((p, i) => {
                 const isOdd = i % 2 !== 0;
                 return (
@@ -169,12 +175,12 @@ export default function Home() {
                         </div>
                         {/* Badge */}
                         <div
-                          className="absolute top-5 left-5 px-3 py-1 text-[10px] tracking-[0.18em] uppercase"
+                          className="absolute top-5 left-5 px-3 py-1 text-[11px] tracking-[0.18em] uppercase"
                           style={{
                             fontFamily: "var(--font-raleway)",
-                            border: "1px solid rgba(201,168,76,0.45)",
-                            color: "#c9a84c",
-                            background: "rgba(10,10,10,0.6)",
+                            border: "1px solid rgba(233,193,118,0.7)",
+                            color: "#f0d693",
+                            background: "rgba(10,10,10,0.72)",
                             backdropFilter: "blur(6px)",
                           }}
                         >
@@ -207,7 +213,7 @@ export default function Home() {
                       <div className="w-10 h-px mb-6" style={{ background: "#c9a84c", opacity: 0.5 }} />
                       <Link
                         href="/proyectos"
-                        className="text-[11px] tracking-[0.2em] uppercase text-[#c9a84c]/60 hover:text-[#c9a84c] transition-colors"
+                        className="text-[11px] tracking-[0.2em] uppercase text-[#e9c176] hover:text-white transition-colors"
                         style={{ fontFamily: "var(--font-raleway)" }}
                       >
                         Ver proyecto →
@@ -219,10 +225,10 @@ export default function Home() {
             </div>
 
             {/* CTA ver todos */}
-            <ScrollReveal direction="up" delay={0.1} className="mt-20 md:mt-28 flex justify-center">
+            <ScrollReveal direction="up" delay={0.1} className="mt-14 md:mt-20 flex justify-center">
               <Link
                 href="/proyectos"
-                className="px-10 py-4 border border-[#c9a84c]/40 text-[#c9a84c]/70 tracking-[0.2em] uppercase text-[11px] hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300"
+                className="px-10 py-4 border border-[#c9a84c]/60 text-[#e9c176] tracking-[0.2em] uppercase text-[11px] hover:border-[#e9c176] hover:text-white transition-all duration-300"
                 style={{ fontFamily: "var(--font-raleway)" }}
               >
                 Ver todos los proyectos

@@ -4,16 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const SLIDES = [
-  { src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80", alt: "Fachada de edificio residencial moderno", caption: "Diseño a la medida" },
-  { src: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1920&q=80", alt: "Torre residencial contemporánea", caption: "Arquitectura al detalle" },
-  { src: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80", alt: "Fachada de lujo moderna", caption: "Espacios que inspiran" },
-  { src: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80", alt: "Sala de estar de lujo", caption: "Construimos tu visión" },
-  { src: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1920&q=80", alt: "Interior contemporáneo iluminado", caption: "Innovación en cada proyecto" },
-  { src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1920&q=80", alt: "Cocina moderna premium", caption: "Lujo que perdura" },
-  { src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1920&q=80", alt: "Balcón con vista urbana", caption: "Confort en cada rincón" },
-  { src: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1920&q=80", alt: "Familia feliz en su nuevo hogar", caption: "Hogares con alma" },
-  { src: "https://images.unsplash.com/photo-1503708928676-1cb796a0891e?auto=format&fit=crop&w=1920&q=80", alt: "Construcción de alta calidad", caption: "Solidez que trasciende" },
-  { src: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=80", alt: "Vista aérea ciudad moderna", caption: "Donde la vida sucede" },
+  { src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80", alt: "Edificio residencial moderno", caption: "Diseño a la medida" },
+  { src: "https://images.unsplash.com/photo-1481253127861-534498168948?auto=format&fit=crop&w=1920&q=80", alt: "Fachada arquitectónica contemporánea", caption: "Arquitectura al detalle" },
+  { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80", alt: "Arquitectura residencial al atardecer", caption: "Espacios que inspiran" },
+  { src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1920&q=80", alt: "Sala de apartamento luminosa", caption: "Confort en cada rincón" },
+  { src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80", alt: "Interior moderno de apartamento", caption: "Innovación en cada proyecto" },
+  { src: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1920&q=80", alt: "Edificio de apartamentos con balcones", caption: "Vivienda que perdura" },
+  { src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80", alt: "Equipo en obra de construcción", caption: "Solidez que trasciende" },
+  { src: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1920&q=80", alt: "Sala de estar de apartamento", caption: "Hogares con alma" },
+  { src: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1920&q=80", alt: "Casa de arquitectura moderna", caption: "Donde la vida sucede" },
 ];
 
 const DURATION = 3200; // ms por slide

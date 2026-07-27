@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PROJECTS, getProject, getNextProject } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
 import ScrollReveal from "@/components/ScrollReveal";
 import RevealImage from "@/components/RevealImage";
 
@@ -16,11 +17,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Proyecto | Constructora Torre Fuerte" };
-  return {
-    title: `${project.name} | Constructora Torre Fuerte`,
-    description: project.story.slice(0, 155),
-  };
+  if (!project) return { title: "Proyecto no encontrado" };
+  return pageMetadata({
+    title: project.name,
+    description: `${project.name} en ${project.location}. ${project.specs.join(", ")}. Un proyecto de Constructora Torre Fuerte.`,
+    path: `/proyectos/${project.slug}`,
+    image: project.card,
+  });
 }
 
 export default async function GalleryPage({

@@ -1,194 +1,140 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import TextScramble from "@/components/TextScramble";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { NAV_LINKS } from "@/lib/site";
 
-// Menú: Proyectos · [logo] · Contáctanos · Quiénes somos
-const LEFT_ITEMS = [{ href: "/proyectos", label: "Proyectos" }];
-const RIGHT_ITEMS = [
-  { href: "/contacto", label: "Contáctanos" },
-  { href: "/conozcanos", label: "Quiénes somos" },
-];
-const MOBILE_ITEMS = [...LEFT_ITEMS, ...RIGHT_ITEMS];
-
-const GLASS_DARK: React.CSSProperties = {
-  background: "rgba(0,0,0,0.4)",
-  backdropFilter: "blur(10px)",
-  WebkitBackdropFilter: "blur(10px)",
-  border: "1px solid rgba(255,255,255,0.12)",
-  boxShadow: "0 8px 40px rgba(0,0,0,0.4)",
-};
-const GLASS_LIGHT: React.CSSProperties = {
-  background: "rgba(255,255,255,0.6)",
-  backdropFilter: "blur(10px)",
-  WebkitBackdropFilter: "blur(10px)",
-  border: "1px solid rgba(0,0,0,0.08)",
-  boxShadow: "0 8px 40px rgba(0,0,0,0.12)",
-};
-
-function itemClass(active: boolean, light: boolean) {
-  const base =
-    "block px-3 py-2 text-center text-[11px] tracking-[0.18em] uppercase whitespace-nowrap transition-colors duration-200";
-  if (light) {
-    return `${base} ${active ? "text-[#a07830]" : "text-[#3a3a3a] hover:text-[#a07830]"}`;
-  }
-  return `${base} ${active ? "text-primary" : "text-on-surface-variant hover:text-primary"}`;
-}
-
-const itemStyle = { fontFamily: "var(--font-raleway)", fontWeight: 300 } as const;
+// Enlaces (sin "Inicio" — el logo lleva al home)
+const LINKS = NAV_LINKS.filter((l) => l.href !== "/");
 
 export default function NavLogo() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Todas las pantallas usan el navbar oscuro (glass sobre fondo oscuro)
-  const isLight = false;
-  const GLASS = isLight ? GLASS_LIGHT : GLASS_DARK;
-
-  const handleEnter = useCallback(() => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpen(true);
-  }, []);
-  const handleLeave = useCallback(() => {
-    closeTimer.current = setTimeout(() => setOpen(false), 180);
+  // Integrada arriba → píldora flotante al hacer scroll
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Desktop (hover): click en el logo → Home. Móvil (touch): abre/cierra el menú.
-  const onLogoClick = useCallback(() => {
-    const isHover =
-      typeof window !== "undefined" &&
-      window.matchMedia("(hover: hover)").matches;
-    if (isHover) {
-      router.push("/");
-    } else {
-      setOpen((v) => !v);
-    }
-  }, [router]);
+  const linkClass = (href: string) => {
+    const active = pathname === href || (href !== "/" && pathname.startsWith(href));
+    return `text-[12px] tracking-[0.14em] uppercase transition-colors duration-200 ${
+      active ? "text-[#e9c176]" : "text-[#f5f0e8]/75 hover:text-[#e9c176]"
+    }`;
+  };
 
-  const logo = (
-    <button
-      aria-label="Torre Fuerte — inicio"
-      aria-expanded={open}
-      onClick={onLogoClick}
-      className="group flex-shrink-0 transition-transform duration-300 hover:scale-[1.06] cursor-pointer"
-    >
-      <Image
-        src="/logo-nav.png"
-        alt="Torre Fuerte"
-        width={80}
-        height={54}
-        priority
-        className={`h-[46px] md:h-[52px] w-auto object-contain transition-[filter] duration-300 group-hover:drop-shadow-[0_0_16px_rgba(201,168,76,0.6)] ${
-          isLight
-            ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]"
-            : "drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
-        }`}
-      />
-    </button>
-  );
-
-  /* Item de menú con efecto scramble al hover */
-  const navItem = (item: { href: string; label: string }) => (
-    <Link
-      href={item.href}
-      onClick={() => setOpen(false)}
-      className={itemClass(pathname === item.href, isLight)}
-      style={itemStyle}
-    >
-      <TextScramble text={item.label} />
-    </Link>
-  );
+  const barStyle: React.CSSProperties = {
+    maxWidth: scrolled ? 1080 : 1440,
+    paddingLeft: scrolled ? 28 : 8,
+    paddingRight: scrolled ? 16 : 8,
+    paddingTop: 10,
+    paddingBottom: 10,
+    background: scrolled ? "rgba(12,12,11,0.82)" : "transparent",
+    backdropFilter: scrolled ? "blur(20px)" : "none",
+    WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
+    border: scrolled ? "1px solid rgba(255,255,255,0.1)" : "1px solid transparent",
+    borderRadius: scrolled ? 100 : 0,
+    boxShadow: scrolled ? "0 8px 40px rgba(0,0,0,0.4)" : "none",
+    // Sombra de texto sutil para legibilidad cuando está transparente sobre imágenes
+    textShadow: scrolled ? "none" : "0 1px 12px rgba(0,0,0,0.55)",
+    transition:
+      "max-width .45s ease, padding .45s ease, background .35s ease, border-color .35s ease, border-radius .45s ease, box-shadow .35s ease",
+  };
 
   return (
-    <div className="fixed left-1/2 -translate-x-1/2 top-[22px] md:top-[28px] z-[9990]">
-      {/* ─── Desktop: UNA sola barra glass continua que incluye el logo ─── */}
-      <div
-        className="hidden md:block"
-        onMouseEnter={handleEnter}
-        onMouseLeave={handleLeave}
+    <header className="fixed top-3 md:top-5 left-0 right-0 z-[9990] px-3 md:px-6 flex justify-center pointer-events-none">
+      <nav
+        className="pointer-events-auto w-full flex items-center justify-between gap-4"
+        style={barStyle}
       >
-        <div className="relative flex items-center px-5 py-2.5">
-          {/* Fondo glass único — envuelve items + logo en un solo borde continuo */}
-          <motion.div
-            className="absolute inset-0"
-            style={GLASS}
-            initial={false}
-            animate={{ opacity: open ? 1 : 0 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+        {/* Marca (izquierda) */}
+        <Link
+          href="/"
+          aria-label="Torre Fuerte — inicio"
+          className="flex-shrink-0 flex items-center transition-transform duration-300 hover:scale-[1.05]"
+          onClick={() => setOpen(false)}
+        >
+          <Image
+            src="/logo-nav.png"
+            alt="Constructora Torre Fuerte"
+            width={80}
+            height={44}
+            priority
+            className="h-8 md:h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
           />
+        </Link>
 
-          {/* Grupo IZQUIERDA: Proyectos */}
-          <motion.div
-            className="relative z-10 flex items-center overflow-hidden"
-            initial={false}
-            animate={{
-              maxWidth: open ? 220 : 0,
-              opacity: open ? 1 : 0,
-              marginRight: open ? 8 : 0,
-            }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-          >
-            {LEFT_ITEMS.map((item) => (
-              <div key={item.href}>{navItem(item)}</div>
-            ))}
-          </motion.div>
-
-          {/* Logo (centro, siempre visible — abre el menú / va a Home) */}
-          <div className="relative z-10">{logo}</div>
-
-          {/* Grupo DERECHA: Contáctanos · Quiénes somos */}
-          <motion.div
-            className="relative z-10 flex items-center gap-2 overflow-hidden"
-            initial={false}
-            animate={{
-              maxWidth: open ? 380 : 0,
-              opacity: open ? 1 : 0,
-              marginLeft: open ? 8 : 0,
-            }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-          >
-            {RIGHT_ITEMS.map((item) => (
-              <div key={item.href}>{navItem(item)}</div>
-            ))}
-          </motion.div>
+        {/* Enlaces (derecha, desktop) */}
+        <div
+          className="hidden md:flex items-center gap-9"
+          style={{ fontFamily: "var(--font-raleway)", fontWeight: 300 }}
+        >
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={linkClass(l.href)}>
+              {l.label}
+            </Link>
+          ))}
         </div>
-      </div>
 
-      {/* ─── Móvil: logo + dropdown vertical ─── */}
-      <div className="flex md:hidden flex-col items-center">
-        {logo}
-        <AnimatePresence>
-          {open && (
-            <motion.nav
-              key="mobile"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.26, ease: "easeOut" }}
-              className="mt-3 flex flex-col items-stretch px-2 py-2 gap-1"
-              style={GLASS}
-            >
-              {MOBILE_ITEMS.map((item, i) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ delay: i * 0.05 + 0.03, duration: 0.2 }}
-                >
-                  {navItem(item)}
-                </motion.div>
-              ))}
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
+        {/* Botón menú (móvil) */}
+        <button
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden flex flex-col justify-center gap-[5px] w-9 h-9 items-center flex-shrink-0"
+        >
+          <span
+            className="block h-px w-5 bg-[#f5f0e8] transition-transform duration-300"
+            style={open ? { transform: "translateY(3px) rotate(45deg)" } : undefined}
+          />
+          <span
+            className="block h-px w-5 bg-[#f5f0e8] transition-transform duration-300"
+            style={open ? { transform: "translateY(-3px) rotate(-45deg)" } : undefined}
+          />
+        </button>
+      </nav>
+
+      {/* Panel móvil desplegable */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            key="mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
+            className="pointer-events-auto md:hidden absolute top-[64px] left-3 right-3 flex flex-col p-4 gap-1"
+            style={{
+              background: "rgba(12,12,11,0.92)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "24px",
+              boxShadow: "0 8px 40px rgba(0,0,0,0.5)",
+            }}
+          >
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`py-3 px-3 text-center ${linkClass(l.href)}`}
+                style={{ fontFamily: "var(--font-raleway)", fontWeight: 300 }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

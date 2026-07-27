@@ -45,3 +45,6 @@ next-env.d.ts
 
 # videos fuente sueltos en la raíz (el asset vive en /public)
 /*.mp4
+
+# grabaciones sueltas
+/*.mov

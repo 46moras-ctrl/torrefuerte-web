@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import BigFooter from "@/components/BigFooter";
@@ -392,6 +392,127 @@ function TimelineSlider() {
   );
 }
 
+/* ═══ FAQ — preguntas frecuentes (acordeón) ═══ */
+const FAQS = [
+  {
+    q: "¿Dónde están ubicados los proyectos?",
+    a: "Actualmente construimos en Copacabana y Carmen de Viboral, Antioquia. Cada proyecto se elige por su entorno, conectividad y potencial de valorización.",
+  },
+  {
+    q: "¿Puedo comprar sobre planos?",
+    a: "Sí. Vender sobre planos te permite asegurar precio de preventa y un plan de pagos cómodo durante la etapa de construcción, hasta la entrega.",
+  },
+  {
+    q: "¿Qué formas de pago manejan?",
+    a: "Cuota inicial diferida durante la obra, crédito hipotecario con entidades aliadas y aplicación de subsidios de vivienda cuando el proyecto lo permite.",
+  },
+  {
+    q: "¿Los apartamentos aplican a subsidio de vivienda?",
+    a: "Algunos de nuestros proyectos aplican a subsidios como Mi Casa Ya, según el valor de la vivienda y tu perfil. Te asesoramos para saber si calificas.",
+  },
+  {
+    q: "¿Con qué acabados se entregan?",
+    a: "Entregamos con acabados de calidad listos para habitar. Los detalles específicos varían por proyecto y los encuentras en la ficha de cada uno.",
+  },
+  {
+    q: "¿Cómo agendo una visita o asesoría?",
+    a: "Escríbenos por WhatsApp desde el botón de contacto: coordinamos una asesoría personalizada y, si quieres, una visita a sala de ventas u obra.",
+  },
+];
+
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between gap-6 text-left py-6 cursor-pointer group"
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-italiana)",
+            fontSize: "clamp(1.1rem, 2vw, 1.5rem)",
+            color: open ? "#e9c176" : "#f5f0e8",
+            lineHeight: 1.3,
+            transition: "color .2s",
+          }}
+        >
+          {q}
+        </span>
+        <ChevronDown
+          size={22}
+          className="flex-shrink-0 transition-transform duration-300"
+          style={{ color: "#e9c176", transform: open ? "rotate(180deg)" : "none" }}
+        />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            style={{ overflow: "hidden" }}
+          >
+            <p
+              className="pb-7 pr-10"
+              style={{
+                fontFamily: "var(--font-raleway)",
+                fontWeight: 300,
+                fontSize: "15px",
+                lineHeight: 1.8,
+                color: "#b0aca3",
+                maxWidth: "60ch",
+              }}
+            >
+              {a}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section className="px-6 md:px-16 lg:px-24 py-24 md:py-32">
+      <div className="max-w-[900px] mx-auto">
+        <p
+          className="mb-4"
+          style={{
+            fontFamily: "var(--font-poiret)",
+            fontSize: "12px",
+            letterSpacing: "5px",
+            color: "#c9a84c",
+            textTransform: "uppercase",
+          }}
+        >
+          Preguntas frecuentes
+        </p>
+        <h2
+          className="mb-12"
+          style={{
+            fontFamily: "var(--font-italiana)",
+            fontSize: "clamp(2rem, 4.5vw, 3.4rem)",
+            color: "#ffffff",
+            lineHeight: 1.1,
+          }}
+        >
+          Resolvemos tus dudas
+        </h2>
+        <div>
+          {FAQS.map((f) => (
+            <FaqItem key={f.q} q={f.q} a={f.a} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════ */
 /* ═══ PAGE ═════════════════════════════════════════════ */
 /* ═══════════════════════════════════════════════════════ */
@@ -521,7 +642,10 @@ export default function Conozcanos() {
         {/* ═══ 4. TIMELINE — slider a pantalla completa ═══ */}
         <TimelineSlider />
 
-        {/* ═══ 5. FOOTER (igual que el Home) ════════════ */}
+        {/* ═══ 5. FAQ — preguntas frecuentes ════════════ */}
+        <FaqSection />
+
+        {/* ═══ 6. FOOTER (igual que el Home) ════════════ */}
         <BigFooter />
       </div>
     </main>

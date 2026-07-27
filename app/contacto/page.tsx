@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { MapPin, Phone, Mail } from "lucide-react";
 import ContactForm from "./contact-form";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contacto | Constructora Torre Fuerte",
+export const metadata: Metadata = pageMetadata({
+  title: "Contacto",
   description:
-    "Contáctenos para iniciar su proyecto. Oficina en Copacabana, Antioquia. Atención directa por WhatsApp.",
-};
+    "Cuéntanos qué apartamento buscas y te asesoramos por WhatsApp. Oficina en Copacabana, Antioquia. Respuesta directa de nuestro equipo.",
+  path: "/contacto",
+});
 
 export default function Contacto() {
   return (
