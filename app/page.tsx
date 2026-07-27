@@ -180,8 +180,9 @@ export default function Home() {
                             fontFamily: "var(--font-raleway)",
                             border: "1px solid rgba(233,193,118,0.7)",
                             color: "#f0d693",
-                            background: "rgba(10,10,10,0.72)",
-                            backdropFilter: "blur(6px)",
+                            background: "rgba(10,10,10,0.32)",
+                            backdropFilter: "blur(10px)",
+                            WebkitBackdropFilter: "blur(10px)",
                           }}
                         >
                           {p.badge}
