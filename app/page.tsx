@@ -1,9 +1,12 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import { useScroll } from "framer-motion";
 import ImageSlider from "@/components/ImageSlider";
 import ScrollReveal from "@/components/ScrollReveal";
 import BigFooter from "@/components/BigFooter";
+import FloorPlanReveal from "@/components/FloorPlanReveal";
 
 /* ─── Proyectos destacados ─────────────────────────── */
 const PROJECTS = [
@@ -52,6 +55,13 @@ function GlassDivider() {
 
 /* ─── Home ──────────────────────────────────────────── */
 export default function Home() {
+  // El plano se dibuja a lo largo de todo el scroll del cuerpo (About + Proyectos)
+  const middleRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: middleRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
     <>
       {/* ── Contenido del Home (la intro la gestiona IntroProvider) ── */}
@@ -65,9 +75,25 @@ export default function Home() {
         {/* ═══ 1. HERO SLIDER ═══════════════════════════ */}
         <ImageSlider />
 
+        {/* ═══ MEDIO: plano arquitectónico que se dibuja al scroll ═══ */}
+        <div ref={middleRef} className="relative bg-[#0a0a0a]">
+          {/* Capa de fondo: plano grande que se recorre y se dibuja habitación
+              por habitación (sin contorno, sangra por los lados). */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <FloorPlanReveal
+              progress={scrollYProgress}
+              stageCount={6}
+              range={[0, 0.94]}
+              opacity={0.18}
+              svgClassName="w-full h-full"
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </div>
+          <div className="relative z-10">
+
         {/* ═══ 2. ABOUT (Quiénes Somos) ═════════════════ */}
         <GlassDivider />
-        <section className="relative bg-[#0a0a0a] py-14 md:py-20 flex flex-col items-center overflow-hidden gap-10 md:gap-14">
+        <section className="relative py-14 md:py-20 flex flex-col items-center overflow-hidden gap-10 md:gap-14">
           {/* ARRIBA: párrafo descriptivo */}
           <ScrollReveal direction="up" className="w-full flex justify-center px-6">
             <p
@@ -123,8 +149,8 @@ export default function Home() {
 
         {/* ═══ 3. PROYECTOS ═════════════════════════════ */}
         <GlassDivider />
-        <section className="bg-[#0a0a0a] py-14 md:py-20 overflow-hidden">
-          <div className="px-6 md:px-16 lg:px-24 max-w-[1440px] mx-auto">
+        <section className="relative py-14 md:py-20 overflow-hidden">
+          <div className="relative z-10 px-6 md:px-16 lg:px-24 max-w-[1440px] mx-auto">
             <ScrollReveal direction="up">
               <h2
                 className="mb-12 md:mb-16"
@@ -237,6 +263,8 @@ export default function Home() {
             </ScrollReveal>
           </div>
         </section>
+          </div>
+        </div>
 
         {/* ═══ 4. FOOTER-HOME: "TORRE FUERTE" gigante ══ */}
         <BigFooter />

@@ -22,45 +22,79 @@ export default function ProyectosPage() {
     target: outerRef,
     offset: ["start start", "end end"],
   });
-  const x = useTransform(scrollYProgress, [0, 1], ["0vw", `-${N * 100}vw`]);
+  // La intro se "sostiene" ~2 pantallas (el edificio se arma en varios scrolls)
+  // y luego los paneles de proyecto se deslizan.
+  const HOLD = 2 / (N + 2);
+  const x = useTransform(scrollYProgress, [0, HOLD, 1], ["0vw", "0vw", `-${N * 100}vw`]);
 
-  // En celular/tablet: el swipe HORIZONTAL también mueve los paneles
-  // (se mapea el arrastre horizontal a scroll vertical, que controla la animación).
+  // En celular/tablet: el swipe HORIZONTAL mueve los paneles igual de ágil que el
+  // vertical. Arrastre 1:1 (los paneles siguen al dedo) + inercia al soltar.
   useEffect(() => {
     let startX = 0;
     let startY = 0;
     let startScroll = 0;
     let horizontal = false;
+    let lastX = 0;
+    let lastT = 0;
+    let vx = 0; // velocidad horizontal del dedo (px/ms)
+    let raf = 0;
+
+    // px de scroll por px de dedo → arrastre visual 1:1 de los paneles
+    const ratio = () =>
+      window.innerWidth > 0 ? window.innerHeight / window.innerWidth : 2;
 
     const onStart = (e: TouchEvent) => {
+      cancelAnimationFrame(raf);
       const t = e.touches[0];
-      startX = t.clientX;
+      startX = lastX = t.clientX;
       startY = t.clientY;
       startScroll = window.scrollY;
       horizontal = false;
+      vx = 0;
+      lastT = performance.now();
     };
     const onMove = (e: TouchEvent) => {
       const t = e.touches[0];
       const dx = startX - t.clientX; // arrastre a la izquierda → avanza
       const dy = startY - t.clientY;
-      if (!horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+      if (!horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
         horizontal = true;
       }
       if (horizontal) {
-        e.preventDefault(); // evita el scroll vertical mientras se arrastra en horizontal
-        window.scrollTo(0, startScroll + dx * 1.5);
+        e.preventDefault();
+        const now = performance.now();
+        const dt = Math.max(1, now - lastT);
+        vx = (lastX - t.clientX) / dt;
+        lastX = t.clientX;
+        lastT = now;
+        window.scrollTo(0, startScroll + dx * ratio());
       }
     };
+    const onEnd = () => {
+      if (!horizontal) return;
+      let v = vx * ratio() * 16; // px de scroll por frame
+      const decay = () => {
+        if (Math.abs(v) < 0.5) return;
+        window.scrollBy(0, v);
+        v *= 0.92; // inercia
+        raf = requestAnimationFrame(decay);
+      };
+      raf = requestAnimationFrame(decay);
+    };
+
     window.addEventListener("touchstart", onStart, { passive: true });
     window.addEventListener("touchmove", onMove, { passive: false });
+    window.addEventListener("touchend", onEnd, { passive: true });
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("touchstart", onStart);
       window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onEnd);
     };
   }, []);
 
   return (
-    <div ref={outerRef} style={{ height: `${(N + 1) * 100}vh` }}>
+    <div ref={outerRef} style={{ height: `${(N + 3) * 100}vh` }}>
       {/* Contenedor fijo que ocupa la pantalla mientras los paneles se deslizan */}
       <div
         className="sticky top-0 h-screen w-screen overflow-hidden bg-[#0a0a0a]"
@@ -69,7 +103,8 @@ export default function ProyectosPage() {
         {/* Fila de paneles (intro + proyectos) */}
         <motion.div className="flex h-full" style={{ width: `${(N + 1) * 100}vw`, x }}>
           {/* ── Panel 0: INTRO ── */}
-          <section className="flex-shrink-0 w-screen h-full flex flex-col justify-center px-10 md:px-24 bg-[#0a0a0a]">
+          <section className="relative flex-shrink-0 w-screen h-full flex flex-col justify-center px-10 md:px-24 bg-[#0a0a0a]">
+            <div className="relative z-10">
             <h1
               style={{
                 fontFamily: "var(--font-italiana)",
@@ -121,6 +156,7 @@ export default function ProyectosPage() {
               >
                 <ArrowRight size={22} color="#e9c176" strokeWidth={1.4} />
               </motion.div>
+            </div>
             </div>
           </section>
 
